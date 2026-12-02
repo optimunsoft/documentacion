@@ -201,7 +201,7 @@ La información capturada en los comprobantes es la que hace utilizables los cen
 
 **Los centros de costo no se migran ni se copian de un año fiscal a otro.** Al habilitar un año fiscal nuevo, la plataforma no traslada los centros de costo del año anterior. El año nuevo inicia con la lista vacía y los centros de costo deben crearse nuevamente para el período.
 
-Esto los diferencia del PUC, que sí puede copiarse desde el año anterior mediante la opción disponible en la pantalla del Plan Único de Cuentas, y de los tipos de documento, que se precargan automáticamente con los tipos por defecto del sistema.
+Esto los diferencia del PUC, que sí puede copiarse desde el año anterior mediante la opción disponible en la pantalla del Plan Único de Cuentas, y de los tipos de documento, que se migran automáticamente desde el año inmediatamente anterior (o se crean los tipos por defecto si ese año no existe).
 
 **Implicación para la comparación entre años:** para poder comparar una misma unidad entre dos años fiscales, los centros de costo deben recrearse con los mismos nombres. Se recomienda documentar la lista de centros de costo del año antes del cierre, de manera que pueda reproducirse íntegramente en el año siguiente.
 
