@@ -31,7 +31,7 @@ tags:
   - optimun
 draft: false
 rag_exclude: false
-last_updated: 2026-09-22
+last_updated: 2026-12-02
 ---
 
 # Terceros
@@ -136,8 +136,8 @@ La tarjeta que contiene la tabla se titula **Listado de terceros** y muestra jun
 
 | Control | Ubicación | Descripción |
 | --- | --- | --- |
-| **Consultar** | Parte superior | Campo de texto para buscar un tercero por documento, razón social u otro criterio. |
-| **Filtrar** | Junto a **Consultar** | Ejecuta la búsqueda según el criterio ingresado. |
+| **Buscar por razón social, documento o nombre comercial** | Parte superior | Campo de texto para buscar un tercero por cualquiera de esos tres datos. |
+| **Filtrar** | Junto al buscador | Ejecuta la búsqueda según el criterio ingresado. |
 | **Importar** | Sobre la tabla, a la derecha | Desplegable con dos opciones: **Subir desde plantilla** y **Descargar plantilla**. Ver [Importación masiva desde Excel](#importación-masiva-desde-excel). |
 | **Descargar** | Sobre la tabla, a la derecha | Exporta a Excel el listado de terceros de la empresa. |
 | **Nuevo** | Sobre la tabla, a la derecha | Abre la ventana **Nuevo tercero**. |
@@ -365,7 +365,7 @@ Se abre la ventana **Historial de cambios**, con el subtítulo «Cambios registr
 
 Cada modificación genera una fila por campo alterado: si en una misma edición se cambian la dirección y el nombre comercial, el historial registra dos filas con la misma fecha y el mismo usuario.
 
-**Controles de la ventana:** campo **Consultar** con botón **Filtrar** para buscar dentro del historial, botón de refrescar, selector de **Columnas**, paginación con selector de registros por página y botón **Cerrar**.
+**Controles de la ventana:** campo **Buscar por fecha, evento, campo, usuario o valor** con botón **Filtrar** para buscar dentro del historial, botón de refrescar, selector de **Columnas**, paginación con selector de registros por página y botón **Cerrar**.
 
 **Alcance:** el historial recoge los cambios sobre los datos propios del tercero. TODO(dato): confirmar si las eliminaciones de terceros quedan registradas en alguna vista, dado que el historial se consulta desde la ficha del tercero y la eliminación es permanente.
 
@@ -375,7 +375,7 @@ Cada modificación genera una fila por campo alterado: si en una misma edición 
 
 Crear los terceros no basta para que la información quede clasificada: el dato **se exige desde la cuenta contable**, no desde la pantalla de Terceros.
 
-En `Contabilidad > Configuración > PUC`, las ventanas **Nueva cuenta** y **Editar cuenta** contienen el campo **Solicitar**, cuyo desplegable ofrece dos valores: **Tercero** y **Centro de costo**. Cuando en una cuenta se selecciona **Tercero**, la plataforma obliga a indicar el tercero cada vez que esa cuenta se utiliza en un asiento contable.
+En `Contabilidad > Configuración > PUC`, las ventanas **Nueva cuenta** y **Editar cuenta**, que se abren desde el panel de detalle de la cuenta (botón **Nueva cuenta** o ícono de lápiz), contienen el campo **Solicitar**, cuyo desplegable ofrece dos valores: **Tercero** y **Centro de costo**. Cuando en una cuenta se selecciona **Tercero**, la plataforma obliga a indicar el tercero cada vez que esa cuenta se utiliza en un asiento contable.
 
 **Reglas del campo Solicitar:**
 

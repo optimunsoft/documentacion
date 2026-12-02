@@ -24,7 +24,7 @@ tags:
   - optimun
 draft: false
 rag_exclude: false
-last_updated: 2026-08-31
+last_updated: 2026-12-02
 ---
 
 # Tipos de documento (tipos de asiento) y numeración de comprobantes
@@ -93,9 +93,9 @@ La pantalla presenta una tabla en la que cada fila corresponde a un tipo de docu
 
 | Elemento | Posición | Función |
 | --- | --- | --- |
-| Campo **Consultar** | Superior izquierda | Caja de búsqueda de texto libre para localizar un tipo de documento. |
-| Botón **Filtrar** | Superior izquierda, junto a **Consultar** | Aplica la búsqueda escrita en el campo **Consultar**. |
-| Casilla **Ver Tipos API** | Superior izquierda, junto al botón **Filtrar** | Casilla de verificación. Al marcarla, la tabla cambia y muestra los tipos de documento reservados para integraciones. Ver [Asientos de integración (tipos API)](#asientos-de-integración-tipos-api). |
+| Campo **Buscar por código o nombre** | Superior izquierda | Caja de búsqueda para localizar un tipo de documento por su código o su nombre. |
+| Botón **Filtrar** | Superior izquierda, junto al buscador | Aplica la búsqueda escrita. |
+| Casilla **Ver Tipos de Integración Externa** | Superior izquierda, junto al botón **Filtrar** | Casilla de verificación. Al marcarla, la tabla incluye además los tipos de documento reservados para integraciones. Ver [Asientos de integración (tipos API)](#asientos-de-integración-tipos-api). |
 | Contador de registros | Encabezado de la tabla | Etiqueta «Tipos de documento» con el número de registros mostrados (por ejemplo, «10 registros»). |
 | Botón **+ Nuevo** | Superior derecha de la tabla | Abre la ventana **Nuevo tipo de documento** para crear un tipo personalizado. |
 | Control **Columnas** | Superior derecha de la tabla | Permite elegir qué columnas se muestran. |
@@ -234,9 +234,9 @@ Los **tipos API**, también llamados **asientos de integración**, son tipos de 
 
 **Caso de uso principal:** la sincronización automática de facturación desde la versión de escritorio **Optimun** hacia **Zoe Contable**. Cada documento que se sincroniza entre los dos sistemas se registra con su tipo de integración, lo que permite distinguir los asientos generados automáticamente de los registrados manualmente por un usuario.
 
-**Cómo consultarlos:** se marca la casilla **Ver Tipos API**, ubicada en la parte superior de la pantalla, junto al botón **Filtrar**. Al marcarla, la tabla deja de mostrar los tipos de documento normales y pasa a mostrar los tipos de integración. Para volver al listado habitual se desmarca la casilla.
+**Cómo consultarlos:** se marca la casilla **Ver Tipos de Integración Externa**, ubicada en la parte superior de la pantalla, junto al botón **Filtrar**. Al marcarla, la tabla suma los tipos de integración a los tipos de documento que ya mostraba (en la empresa verificada, el contador pasó de 12 a 22 registros). Para volver al listado habitual se desmarca la casilla.
 
-**Nomenclatura:** los códigos de los tipos API comienzan por la letra `I` (de integración). Ejemplos observados: `IFC` (Factura De Compra), `INCFC` (Nota Crédito De Factura De Compra), `INDFC` (Nota Débito De Factura De Compra), `IPP` (Pago De Proveedores), `IFV` (Factura De Venta), `INCFV` (Nota Crédito De Factura De Venta), `INDFV` (Nota Débito De Factura De Venta), `IDS` (Documento Soporte), `IADS` (Ajuste Documento Soporte), `INOM` (Nómina).
+**Nomenclatura:** los códigos de los tipos API comienzan por la letra `I` (de integración). Ejemplos observados: `IFC` (Factura De Compra), `INCFC` (Nota Crédito De Factura De Compra), `INDFC` (Nota Débito De Factura De Compra), `IPP` (Pago De Proveedores), `IFV` (Factura De Venta), `INCFV` (Nota Crédito De Factura De Venta), `INDFV` (Nota Débito De Factura De Venta), `IDS` (Documento Soporte), `IADS` (Ajuste Documento Soporte), `INOM` (Nómina), `IPC` (Pago De Clientes).
 
 **Restricciones:** son registros de **solo consulta**. Su columna **Acciones** aparece vacía: no tienen icono de lápiz ni de papelera, por lo que no pueden editarse ni eliminarse. Pueden revisarse para identificar el origen de un comprobante.
 
@@ -270,7 +270,7 @@ Son tipos reservados: `SI` es de tipo `INITIAL` y `CA` es de tipo `FINAL`. La pl
 
 ### Aparecen comprobantes con un tipo de documento que nadie creó
 
-Probablemente correspondan a asientos de integración generados por un sistema externo. Consultarlos marcando la casilla **Ver Tipos API** de la parte superior de la pantalla.
+Probablemente correspondan a asientos de integración generados por un sistema externo. Consultarlos marcando la casilla **Ver Tipos de Integración Externa** de la parte superior de la pantalla.
 
 ### No se encuentra un tipo de documento que sí fue creado
 
@@ -291,7 +291,7 @@ Verificar que se esté trabajando en el **año fiscal correcto**, porque los tip
 | 9 | La modalidad de numeración se configura por cada tipo de documento, al crearlo (**+ Nuevo**) o al editarlo (icono de lápiz), y se visualiza en la columna **Periodo**. |
 | 10 | Los tipos reservados `SI` (INITIAL, saldos iniciales) y `CA` (FINAL, cierre de año) no se pueden editar. |
 | 11 | Los tipos API o asientos de integración están reservados para sistemas externos, como la sincronización de facturación desde Optimun de escritorio hacia Zoe Contable. |
-| 12 | Los tipos API se consultan marcando la casilla **Ver Tipos API**, junto al botón **Filtrar**, y son de solo lectura: su columna **Acciones** aparece vacía. |
+| 12 | Los tipos API se consultan marcando la casilla **Ver Tipos de Integración Externa**, junto al botón **Filtrar**, y son de solo lectura: su columna **Acciones** aparece vacía. |
 | 13 | El campo del formulario que define el código se llama **Prefijo**; en la tabla principal ese valor se muestra en la columna **Código**. |
 | 14 | El número inicial del consecutivo es configurable: un campo **Consecutivo anual** en la modalidad Anual, o doce campos **Consecutivos mensuales** (Enero a Diciembre) en la modalidad Mensual. Todos vienen en `1` por defecto. |
 | 15 | Los tipos de documento no reservados se pueden eliminar con el icono de papelera de la columna **Acciones**. |
@@ -343,7 +343,7 @@ Porque son tipos reservados del sistema: `SI` (INITIAL) registra los saldos inic
 Son tipos de documento reservados para sistemas externos, como la sincronización automática de facturación desde la versión de escritorio Optimun hacia Zoe Contable.
 
 **¿Cómo se consultan los tipos API?**
-Marcando la casilla **Ver Tipos API**, ubicada en la parte superior de la pantalla junto al botón **Filtrar**. La tabla pasa a mostrar los registros protegidos en modo de solo consulta.
+Marcando la casilla **Ver Tipos de Integración Externa**, ubicada en la parte superior de la pantalla junto al botón **Filtrar**. La tabla incluye entonces los registros protegidos, en modo de solo consulta, junto a los demás tipos.
 
 **¿Se pueden editar los tipos API?**
 No. Son registros protegidos que administra la plataforma; solo pueden consultarse.

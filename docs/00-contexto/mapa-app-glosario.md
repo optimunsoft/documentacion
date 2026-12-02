@@ -181,7 +181,6 @@ Pantalla principal del sistema donde el usuario selecciona la empresa con la que
 | Configuración | Botón Filtrar | Ejecuta la búsqueda según el criterio ingresado. |
 | Configuración | Tabla de anexos | Presenta el listado de anexos registrados en el sistema. |
 | Configuración | Botón Nuevo | Permite registrar un nuevo anexo. |
-| Configuración | Botón Copiar | Permite duplicar o copiar la configuración de un anexo existente. |
 | Configuración | Selector de columnas | Permite mostrar u ocultar columnas de la tabla. |
 | Configuración | Acciones de registro | Permite editar o eliminar un anexo registrado. |
 | Configuración | Paginación | Permite navegar entre las diferentes páginas del listado. |
