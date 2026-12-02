@@ -25,7 +25,7 @@ tags:
   - optimun
 draft: false
 rag_exclude: false
-last_updated: 2026-09-03
+last_updated: 2026-12-02
 ---
 
 # Centros de costo
@@ -110,8 +110,8 @@ La pantalla presenta una tabla en la que cada fila corresponde a un centro de co
 
 | Control | Ubicación | Descripción |
 | --- | --- | --- |
-| **Consultar** | Parte superior | Campo de texto para buscar un centro de costo por su nombre. |
-| **Filtrar** | Junto a **Consultar** | Ejecuta la búsqueda según el criterio ingresado. |
+| **Buscar por nombre del centro de costo** | Parte superior | Campo de texto para buscar un centro de costo por su nombre. |
+| **Filtrar** | Junto al buscador | Ejecuta la búsqueda según el criterio ingresado. |
 | **Nuevo** | Sobre la tabla, a la derecha | Abre la ventana de creación de un centro de costo. |
 | **Columnas** | Sobre la tabla, a la derecha | Permite mostrar u ocultar columnas de la tabla. |
 | **Acciones** | En cada fila | Permite editar o eliminar el centro de costo. |
@@ -161,7 +161,7 @@ El formulario es el mismo de la creación (campo **Nombre**). El botón de confi
 
 La exigencia del centro de costo **no se configura en la pantalla de Centros de Costo**, sino en las cuentas contables del Plan Único de Cuentas.
 
-En `Contabilidad > Configuración > PUC`, las ventanas **Nueva cuenta** y **Editar cuenta** («Modifica la información de la cuenta contable») contienen el campo **Solicitar**, cuyo desplegable ofrece dos valores: **Centro de costo** y **Tercero**. Cuando en una cuenta se selecciona **Centro de costo** y se confirma con **Actualizar** (o **Crear**, si la cuenta es nueva), la plataforma obliga a seleccionar un centro de costo cada vez que esa cuenta se utiliza en un asiento contable.
+En `Contabilidad > Configuración > PUC`, las ventanas **Nueva cuenta** y **Editar cuenta** («Modifica la información de la cuenta contable»), que se abren desde el panel de detalle de la cuenta (botón **Nueva cuenta** o ícono de lápiz), contienen el campo **Solicitar**, cuyo desplegable ofrece dos valores: **Centro de costo** y **Tercero**. Cuando en una cuenta se selecciona **Centro de costo** y se confirma con **Actualizar** (o **Crear**, si la cuenta es nueva), la plataforma obliga a seleccionar un centro de costo cada vez que esa cuenta se utiliza en un asiento contable.
 
 **Reglas del campo Solicitar:**
 

@@ -35,7 +35,7 @@ tags:
   - optimun
 draft: false
 rag_exclude: false
-last_updated: 2026-09-24
+last_updated: 2026-12-02
 ---
 
 # Anexos y calculadora de impuestos
@@ -65,7 +65,7 @@ Los Anexos en Zoe Nube son grupos de cuentas contables del Plan Único de Cuenta
 - **Ruta de menú:** `Contabilidad > Configuración > Anexos`.
 - **Ruta de navegación mostrada en pantalla (breadcrumb):** `PANEL / CONFIGURACIÓN / ANEXOS`.
 - **Título de la pantalla:** «Anexos», con el subtítulo «Configura y gestiona los anexos contables de tu empresa».
-- **Contexto:** el año fiscal de trabajo se muestra en el contenedor azul del menú lateral. Los anexos que se ven son los de ese año.
+- **Contexto:** el año fiscal de trabajo se muestra en la opción **Año fiscal** del menú **Contabilidad**. Los anexos que se ven son los de ese año.
 
 ---
 
@@ -115,7 +115,7 @@ El uso más común es la retención en la fuente, pero la empresa puede armar an
 
 | Elemento | Función |
 | :--- | :--- |
-| **Campo Consultar + botón Filtrar** | Busca anexos en el listado. |
+| **Campo «Buscar por código o nombre» + botón Filtrar** | Busca anexos en el listado. |
 | **Botón Nuevo** | Abre la ventana «Nuevo anexo». |
 | **Botón Copiar** | Abre la ventana «Copiar anexos» para traer los anexos de otro año fiscal o de otra empresa al año actual. |
 | **Selector Columnas** | Elige qué columnas se muestran en la tabla. |
@@ -151,7 +151,7 @@ El uso más común es la retención en la fuente, pero la empresa puede armar an
 
 Como los anexos son por año fiscal, el botón **Copiar** permite traer la configuración de un año que ya la tenga, sin crear los anexos uno por uno.
 
-1. Entrar al año fiscal de destino desde el contenedor azul del menú lateral.
+1. Entrar al año fiscal de destino desde la opción **Año fiscal** del menú **Contabilidad**.
 2. En `Contabilidad > Configuración > Anexos`, hacer clic en **Copiar**. Se abre la ventana **Copiar anexos**.
 3. Completar el bloque **Origen**:
 
@@ -245,7 +245,7 @@ El PDF se titula «CONFIGURACIÓN DE ANEXOS». Bloque **PARAMETROS** con el año
 
 ### La calculadora no se abre al elegir la cuenta en el comprobante
 - **Causa:** la cuenta no pertenece a ningún anexo del año fiscal de trabajo.
-- **Solución:** verificar el año en el contenedor azul del menú lateral y confirmar en `Contabilidad > Configuración > Anexos` que la cuenta esté agregada a un anexo de ese año.
+- **Solución:** verificar el año en la opción **Año fiscal** del menú **Contabilidad** y confirmar en `Contabilidad > Configuración > Anexos` que la cuenta esté agregada a un anexo de ese año.
 
 ### Al cambiar de año fiscal no aparecen los anexos
 - **Causa:** los anexos se configuran por año fiscal; cada año tiene su propio listado.
