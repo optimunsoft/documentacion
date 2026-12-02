@@ -46,7 +46,7 @@ tags:
   - optimun
 draft: false
 rag_exclude: false
-last_updated: 2026-09-22
+last_updated: 2026-12-02
 ---
 
 # Años fiscales y periodos contables
@@ -212,10 +212,11 @@ Se abre la ventana **Agregar año fiscal**, con el subtítulo «Añade un nuevo 
 
 **Resultado:** el año queda disponible de inmediato en el desplegable de **Configuración de año fiscal**, listo para seleccionarse como año activo.
 
-**Regla importante: agregar el año no lo deja configurado.** La acción solo habilita el año. El año nuevo arranca **sin PUC y sin centros de costo**:
+**Regla importante: agregar el año no lo deja completamente configurado.** El año nuevo arranca **sin PUC y sin centros de costo**; los tipos de documento sí quedan cargados:
 
 | Información | Comportamiento al habilitar un año nuevo |
 | --- | --- |
+| Tipos de documento (tipos de asiento) | Se migran automáticamente los del año inmediatamente anterior (N-1), incluidos los personalizados. Si el año N-1 no existe en la empresa, se crean los tipos por defecto. Ver [Tipos de documento](./tipos-documento.md#comportamiento-al-abrir-un-año-fiscal-nuevo). |
 | PUC | No se hereda. Se copia del año anterior desde `Configuración > PUC`, opción **Cargar Puc Año Anterior**. |
 | Centros de costo | No se heredan. Deben crearse de nuevo en el año. |
 | Terceros | Siguen disponibles: pertenecen a la empresa, no al año. |
@@ -379,6 +380,8 @@ Secuencia recomendada cuando ya existe un año fiscal con movimientos y comienza
 **No es necesario cerrar el año anterior para empezar el nuevo.** Ambos años pueden permanecer abiertos mientras se termina de cuadrar el anterior. Alternar entre los dos es una operación normal durante los primeros meses del año, y se resuelve cambiando el año activo.
 
 **Los terceros no se rehacen.** A diferencia del PUC y de los centros de costo, los terceros pertenecen a la empresa y siguen disponibles en el año nuevo sin ninguna acción adicional.
+
+**Los tipos de documento tampoco se rehacen cuando existe el año anterior.** Al habilitar el año nuevo (paso 1) se migran los tipos de asiento del año inmediatamente anterior. Si ese año no existe en la empresa, se crean los tipos por defecto.
 
 ## Herramientas complementarias del panel Comprobantes
 
@@ -556,6 +559,9 @@ Vuelve a estar disponible con la información que tenía, porque nunca se elimin
 
 **¿Un año fiscal nuevo trae el PUC del año anterior?**
 No. Se copia con la opción **Cargar Puc Año Anterior** de `Configuración > PUC`.
+
+**¿Los tipos de documento pasan al año nuevo?**
+Sí. Se migran los tipos de asiento del año inmediatamente anterior, incluidos los personalizados. Si ese año no existe, por ejemplo se tiene 2025 y se agrega 2027 sin 2026, se crean los tipos por defecto.
 
 **¿Los centros de costo pasan al año nuevo?**
 No. Deben crearse de nuevo en cada año fiscal.

@@ -1,6 +1,6 @@
 ---
 title: Tipos de documento (tipos de asiento) y numeración de comprobantes
-description: Clasificación de los comprobantes contables mediante tipos de documento, esquemas de numeración anual y mensual del consecutivo, tipos de documento generados por defecto en cada año fiscal, reglas de los tipos reservados SI y CA, tipos API de integración y comportamiento al abrir un año fiscal nuevo.
+description: Clasificación de los comprobantes contables mediante tipos de documento, esquemas de numeración anual y mensual del consecutivo, tipos de documento generados por defecto en cada año fiscal, reglas de los tipos reservados SI y CA, tipos API de integración y migración de los tipos de asiento al abrir un año fiscal nuevo.
 module: contabilidad
 category: configuracion
 slug: tipos-documento
@@ -24,12 +24,12 @@ tags:
   - optimun
 draft: false
 rag_exclude: false
-last_updated: 2026-08-31
+last_updated: 2026-12-02
 ---
 
 # Tipos de documento (tipos de asiento) y numeración de comprobantes
 
-Los tipos de documento, también llamados tipos de asiento, son la clasificación con la que Zoe organiza todos los comprobantes contables de un año fiscal. Cada comprobante se registra con un tipo de documento, y de ese tipo dependen su categoría y el consecutivo con el que queda numerado. Este documento explica dónde está la pantalla, qué son los tipos de documento, cómo funcionan los dos esquemas de numeración (anual y mensual), qué tipos genera la plataforma automáticamente en cada año fiscal, cuáles son reservados, qué son los tipos API de integración y qué ocurre con los tipos personalizados al abrir un año fiscal nuevo.
+Los tipos de documento, también llamados tipos de asiento, son la clasificación con la que Zoe organiza todos los comprobantes contables de un año fiscal. Cada comprobante se registra con un tipo de documento, y de ese tipo dependen su categoría y el consecutivo con el que queda numerado. Este documento explica dónde está la pantalla, qué son los tipos de documento, cómo funcionan los dos esquemas de numeración (anual y mensual), qué tipos genera la plataforma por defecto, cuáles son reservados, qué son los tipos API de integración y cómo se migran los tipos de asiento al abrir un año fiscal nuevo.
 
 ## Tabla de contenido
 
@@ -71,7 +71,7 @@ Cada tipo de documento aporta dos elementos al comprobante:
 1. **La clasificación funcional.** Identifica de qué operación se trata: una nota de contabilidad, un comprobante de egreso, una conciliación bancaria, etc.
 2. **El consecutivo.** El código del tipo de documento es el prefijo del número consecutivo con el que queda numerado el comprobante.
 
-A diferencia del PUC, la tabla de tipos de documento **sí se precarga automáticamente** al crear una empresa nueva y al habilitar cada año fiscal.
+A diferencia del PUC, la tabla de tipos de documento **sí se llena automáticamente**: al crear una empresa nueva se precargan los tipos por defecto y, al agregar un año fiscal, se migran los tipos de asiento del año inmediatamente anterior (o se generan los tipos por defecto si ese año no existe).
 
 ## Contexto por año fiscal
 
@@ -85,7 +85,7 @@ Los tipos de documento pertenecen al **año fiscal**, no a la empresa. Cada año
 | Centros de costo | Por año fiscal |
 | Terceros | Global |
 
-**Consecuencia práctica:** un tipo de documento creado en un año fiscal solo existe en ese año. Ver [Comportamiento al abrir un año fiscal nuevo](#comportamiento-al-abrir-un-año-fiscal-nuevo).
+**Consecuencia práctica:** la tabla que se consulta y se edita es la del año fiscal activo. Al agregar un año fiscal nuevo, los tipos de asiento del año inmediatamente anterior se migran a él. Ver [Comportamiento al abrir un año fiscal nuevo](#comportamiento-al-abrir-un-año-fiscal-nuevo).
 
 ## Elementos de la pantalla
 
@@ -162,7 +162,7 @@ El valor desde el que arranca la numeración también es configurable, y el form
 
 ## Tipos de documento por defecto del año fiscal
 
-Al crear o habilitar un nuevo año fiscal, la plataforma **genera automáticamente** los tipos de asiento base necesarios para la operación contable. No requieren configuración previa por parte del usuario.
+La plataforma **genera automáticamente** los tipos de asiento base necesarios para la operación contable al crear una empresa nueva, y también al agregar un año fiscal cuyo año inmediatamente anterior (N-1) no existe en la empresa. No requieren configuración previa por parte del usuario. Cuando el año N-1 sí existe, el año nuevo recibe los tipos de asiento migrados desde ese año (ver [Comportamiento al abrir un año fiscal nuevo](#comportamiento-al-abrir-un-año-fiscal-nuevo)).
 
 | Código | Nombre | Tipo / Uso | Reglas de edición |
 | --- | --- | --- | --- |
@@ -242,19 +242,26 @@ Los **tipos API**, también llamados **asientos de integración**, son tipos de 
 
 ## Comportamiento al abrir un año fiscal nuevo
 
-Al agregar un nuevo año fiscal, la plataforma **genera únicamente los tipos de documento por defecto del sistema**.
+Al agregar un nuevo año fiscal (N), la plataforma **migra automáticamente los tipos de asiento del año fiscal inmediatamente anterior (N-1)**, incluidos los tipos personalizados creados por el usuario. No es necesario volver a crearlos.
 
-**Los tipos de asiento personalizados creados por el usuario en el año fiscal anterior NO se copian al año nuevo.**
+La condición es que el año N-1 exista en la empresa. Si **no existe**, el año nuevo se crea únicamente con los [tipos de documento por defecto](#tipos-de-documento-por-defecto-del-año-fiscal).
 
-Este comportamiento es distinto al del PUC, que sí puede copiarse desde un año anterior con la opción **Cargar Puc Año Anterior**. En el caso de los tipos de documento no existe una función de copia entre años: los tipos personalizados deben volverse a crear manualmente en el año nuevo con el botón **+ Nuevo**.
+| Situación al agregar el año N | Ejemplo | Tipos de asiento del año nuevo |
+| --- | --- | --- |
+| El año N-1 existe | La empresa tiene 2025 y se agrega 2026. | Se migran los tipos de asiento de 2025 a 2026. |
+| El año N-1 no existe | La empresa tiene 2025 y se agrega 2027 sin haber agregado 2026. | 2027 se crea con los tipos por defecto. |
 
-**Recomendación:** documentar la estructura de tipos personalizados de la empresa (código, nombre y modalidad de numeración de cada uno) para poder reproducirla de forma idéntica en el año fiscal siguiente y mantener la comparabilidad de los consecutivos entre años.
+**Cómo conservar los tipos al saltarse un año:** agregar primero el año intermedio y después el año deseado. En el ejemplo, primero 2026 (recibe los tipos de 2025) y luego 2027 (recibe los tipos de 2026).
+
+**Diferencia con otra información anual:** esta migración es automática. El PUC no se hereda solo (se copia con la opción **Cargar Puc Año Anterior**) y los centros de costo no se migran.
+
+**Recomendación:** antes de registrar el primer comprobante del año nuevo, revisar la tabla de tipos de documento de ese año y confirmar que cada tipo esté configurado como se necesita.
 
 ## Solución de problemas
 
 ### Los tipos de documento personalizados no aparecen en el año fiscal nuevo
 
-Es el comportamiento esperado: al agregar un año fiscal solo se generan los tipos por defecto del sistema, y los tipos personalizados del año anterior no se copian. Solución: volver a crearlos con el botón **+ Nuevo**.
+Ocurre cuando el año inmediatamente anterior (N-1) no existía en la empresa al momento de agregar el año nuevo, por ejemplo al pasar de 2025 a 2027 sin 2026: en ese caso solo se generan los tipos por defecto. Cuando N-1 existe, los tipos personalizados se migran automáticamente. Solución: crear los tipos faltantes en el año nuevo con el botón **+ Nuevo**.
 
 ### El consecutivo no se reinicia al comenzar el mes
 
@@ -282,8 +289,8 @@ Verificar que se esté trabajando en el **año fiscal correcto**, porque los tip
 | --- | --- |
 | 1 | Los tipos de documento (tipos de asiento) clasifican y organizan los comprobantes contables registrados en el sistema. |
 | 2 | Los tipos de documento pertenecen al año fiscal. Cada año fiscal tiene su propia tabla. |
-| 3 | Al crear o habilitar un año fiscal, la plataforma genera automáticamente los tipos de documento por defecto. |
-| 4 | Los tipos de documento personalizados no se copian de un año fiscal al siguiente. |
+| 3 | Al agregar un año fiscal, la plataforma migra los tipos de asiento del año inmediatamente anterior (N-1), incluidos los personalizados. |
+| 4 | Si el año N-1 no existe en la empresa, el año nuevo se crea con los tipos de documento por defecto. |
 | 5 | El código del tipo de documento es el prefijo del consecutivo del comprobante. |
 | 6 | La modalidad de numeración es **Anual** por defecto: el consecutivo inicia en 1 con el período fiscal y se incrementa hasta N durante todo el año, independientemente del mes de registro. |
 | 7 | En la modalidad **Mensual** el consecutivo se reinicia en 1 al inicio de cada mes y el número incluye la abreviatura del mes. |
@@ -304,7 +311,10 @@ Verificar que se esté trabajando en el **año fiscal correcto**, porque los tip
 Son la clasificación con la que Zoe organiza los comprobantes contables. Cada comprobante se registra con un tipo de documento, que define su categoría y el prefijo de su consecutivo.
 
 **¿Los tipos de documento personalizados se migran de un año a otro?**
-No. Al agregar un nuevo año fiscal, no se copian los tipos de asiento personalizados creados por el usuario en el año fiscal anterior; únicamente se generan los tipos por defecto del sistema.
+Sí. Al agregar un nuevo año fiscal, los tipos de asiento del año inmediatamente anterior se migran automáticamente, incluidos los creados por el usuario. No hay que volver a crearlos.
+
+**¿Qué pasa con los tipos de asiento si se salta un año fiscal?**
+Si el año inmediatamente anterior no existe, por ejemplo se tiene 2025 y se agrega 2027 sin 2026, el año nuevo se crea con los tipos por defecto. Para conservar los tipos propios se agrega primero 2026 y después 2027.
 
 **¿Qué esquemas de numeración soporta Zoe?**
 Dos: **Anual**, que es la modalidad por defecto y mantiene un consecutivo continuo durante todo el año fiscal, y **Mensual**, que reinicia el consecutivo en 1 al inicio de cada mes.
