@@ -29,7 +29,7 @@ tags:
   - primeros-pasos
 draft: false
 rag_exclude: false
-last_updated: 2026-08-20
+last_updated: 2026-12-02
 ---
 
 # Configurar y gestionar el Plan Único de Cuentas (PUC)
@@ -45,6 +45,7 @@ El Plan Único de Cuentas (PUC) es el catálogo de cuentas contables que utiliza
 5. [Estado inicial de una empresa nueva](#estado-inicial-de-una-empresa-nueva)
 6. [Carga inicial del PUC](#carga-inicial-del-puc)
 7. [Estructura del árbol jerárquico](#estructura-del-árbol-jerárquico)
+   - [Panel de detalle de la cuenta](#panel-de-detalle-de-la-cuenta)
 8. [Reglas de negocio según la longitud del código](#reglas-de-negocio-según-la-longitud-del-código)
 9. [Crear una cuenta](#crear-una-cuenta)
 10. [Editar una cuenta](#editar-una-cuenta)
@@ -63,13 +64,14 @@ El Plan Único de Cuentas (PUC) es el catálogo de cuentas contables que utiliza
 - **Título de la pantalla:** «Plan Único de Cuentas».
 - **Subtítulo de la pantalla:** «Configura y gestiona el plan de cuentas de tu empresa».
 
-Elementos visibles en la parte superior de la pantalla:
+Elementos de la pantalla cuando el PUC ya está cargado:
 
 | Elemento | Posición | Función |
 | --- | --- | --- |
-| Campo **Consultar** | Superior izquierda | Caja de búsqueda de texto libre. Permite localizar una cuenta escribiendo su código o su nombre, sin desplegar el árbol manualmente. |
-| Botón **Descargar** | Superior derecha | Genera un archivo de Excel con el plan de cuentas completo del año fiscal activo. Su texto de ayuda emergente es «Descargar plan de cuentas en Excel». |
-| Árbol de cuentas | Cuerpo de la pantalla | Lista jerárquica y desplegable de todas las cuentas del PUC del año fiscal activo. |
+| Campo **Buscar por código o nombre de la cuenta** | Sobre el árbol | Filtra el árbol mientras se escribe y deja desplegadas las ramas con coincidencias. La **×** del campo borra la búsqueda. |
+| Botón **Descargar** | Sobre el árbol, junto al buscador | Genera un archivo de Excel con el plan de cuentas completo del año fiscal activo. Su texto de ayuda emergente es «Descargar plan de cuentas en Excel». |
+| Árbol de cuentas | Lado izquierdo | Lista jerárquica y desplegable de todas las cuentas del PUC del año fiscal activo. |
+| Panel de detalle de la cuenta | Lado derecho | Muestra la cuenta seleccionada en el árbol y reúne las acciones para crear, editar y eliminar. Ver [Panel de detalle de la cuenta](#panel-de-detalle-de-la-cuenta). |
 
 ## Requisitos previos
 
@@ -175,9 +177,9 @@ Con el plan cargado, la pantalla muestra el PUC como un árbol desplegable. El c
 
 - Cada fila del árbol corresponde a una cuenta y se muestra con el formato `código - nombre` (por ejemplo, `1105 - Caja`).
 - La **flecha** ubicada al extremo derecho de la fila expande o contrae esa rama para mostrar u ocultar sus cuentas hijas.
-- **Un clic directo sobre la cuenta** (sobre el texto de la fila) abre la ventana de creación o edición de cuentas. Esa es la forma de gestionar las cuentas del PUC: no existe un menú aparte.
+- **Un clic sobre la cuenta** (sobre el texto de la fila) la selecciona y muestra su información en el panel de detalle, a la derecha. La creación, la edición y la eliminación se hacen desde ese panel.
 - Las cuentas marcadas como auxiliares muestran la etiqueta **Aux** a la izquierda de su código.
-- El campo **Consultar** de la parte superior permite localizar una cuenta escribiendo su código o su nombre, sin recorrer el árbol.
+- El campo **Buscar por código o nombre de la cuenta** permite localizar una cuenta sin recorrer el árbol.
 
 ### Ejemplo numérico de la jerarquía
 
@@ -196,6 +198,19 @@ Estructura de la rama del activo disponible, desde el nivel más alto hasta las 
 
 Otros grupos que cuelgan de la clase `1 - Activo`: `12 - Inversiones`, `13 - Deudores`, `14 - Inventarios`, `15 - Propiedades planta y equipo`, `16 - Intangibles`, `17 - Diferidos`, `18 - Otros activos`, `19 - Valorizaciones`. Al mismo nivel de `1 - Activo` están las demás clases del plan: `2 - Pasivo`, `3 - Patrimonio`, `4 - Ingresos`, y las siguientes según la plantilla cargada.
 
+## Panel de detalle de la cuenta
+
+Mientras no hay selección, el panel muestra el texto «Ninguna cuenta seleccionada. Selecciona una cuenta del árbol para ver su detalle.» Al seleccionar una cuenta presenta:
+
+| Elemento | Descripción |
+| --- | --- |
+| **Cuenta** | Código y nombre de la cuenta seleccionada. |
+| Etiquetas | Naturaleza de la cuenta (Débito o Crédito) y, si es auxiliar, la etiqueta **Aux**. |
+| **Ubicación** | Camino jerárquico desde la clase hasta la cuenta seleccionada. |
+| Ícono de lápiz | Abre la ventana **Editar cuenta**. No aparece en las cuentas de 1 y 2 dígitos. |
+| Ícono de papelera | Elimina la cuenta. Aparece solo en las cuentas que se pueden eliminar, como las auxiliares; no aparece en las de 4 dígitos o menos ni en las que tienen subcuentas. |
+| Botón **Nueva cuenta** | Abre la ventana **Nueva cuenta**. Debajo, el texto «Se crea dentro de [código] - [nombre]» indica cuál será la cuenta padre. No aparece en las cuentas de 1 dígito. |
+
 ## Reglas de negocio según la longitud del código
 
 Lo que el usuario puede hacer sobre una cuenta depende de **cuántos dígitos tiene su código**.
@@ -205,7 +220,7 @@ Lo que el usuario puede hacer sobre una cuenta depende de **cuántos dígitos ti
 | 1 dígito (clase) | `1 - Activo` | No | No | **No editable.** Corresponde a la estructura del plan cargado. |
 | 2 dígitos (grupo) | `11 - Disponible` | No | No | **No editable.** Corresponde a la estructura del plan cargado. |
 | 4 dígitos (cuenta) | `1105 - Caja` | No | No | **Solo nombre y naturaleza (Débito o Crédito).** |
-| 6 dígitos o más | `110515 - Caja moneda extranjera` | **Sí** | **Sí**, si no tiene saldos asociados | Todos los campos de la cuenta. |
+| 6 dígitos o más | `110515 - Caja moneda extranjera` | **Sí** | **Sí**, si no tiene saldos asociados | Todos los campos de la cuenta, excepto el código. |
 
 Reglas complementarias:
 
@@ -215,7 +230,7 @@ Reglas complementarias:
 
 ## Crear una cuenta
 
-Para crear una cuenta se hace **clic directo sobre la cuenta que será la cuenta padre** dentro del árbol. Se abre la ventana **Nueva cuenta**, cuyo subtítulo es «Agrega una nueva cuenta al plan único de cuentas».
+Para crear una cuenta se **selecciona en el árbol la cuenta que será la cuenta padre** y, en el panel de detalle, se hace clic en **Nueva cuenta**. Se abre la ventana **Nueva cuenta**, cuyo subtítulo es «Agrega una nueva cuenta al plan único de cuentas». Si la cuenta seleccionada es auxiliar, la nueva cuenta se crea dentro de la cuenta padre de esa auxiliar; el texto «Se crea dentro de» lo indica antes de abrir la ventana.
 
 ### Campos de la ventana Nueva cuenta
 
@@ -226,7 +241,7 @@ Para crear una cuenta se hace **clic directo sobre la cuenta que será la cuenta
 | **Naturaleza** | Lista desplegable | Sí | Valores posibles: **Débito** o **Crédito**. Define de qué lado suma la cuenta. |
 | **Solicitar** | Lista desplegable | No | **Solo se muestra cuando la casilla ¿Es auxiliar? está marcada.** Define qué dato adicional exigirá el comprobante al usar esta cuenta. Valores posibles: **Tercero**, **Centro de costo** o ambos. |
 | **¿Es auxiliar?** | Casilla de verificación | No | Etiquetada «Marca si es auxiliar (Cuenta auxiliar)». Si se marca, la cuenta queda como último nivel: recibe movimientos y no admite cuentas hijas. |
-| **¿Cuenta activa?** | Casilla de verificación | No | Etiquetada «Marca si es activa (Cuenta en uso)». Si se marca, la cuenta está disponible para usarse. Si se desmarca, la cuenta queda inactiva. |
+| **¿Cuenta activa?** | Casilla de verificación | No | **Solo se muestra cuando la casilla ¿Es auxiliar? está marcada.** Etiquetada «Marca si es activa (Cuenta en uso)». Si se marca, la cuenta está disponible para usarse. Si se desmarca, la cuenta queda inactiva. |
 
 Botones de la ventana: **Cancelar**, que cierra sin guardar, y **Crear**, que guarda la cuenta.
 
@@ -234,28 +249,28 @@ Botones de la ventana: **Cancelar**, que cierra sin guardar, y **Crear**, que gu
 
 Creación de una cuenta auxiliar de caja en moneda extranjera bajo la cuenta `1105 - Caja`:
 
-1. En el árbol, hacer clic sobre la cuenta `1105 - Caja`. Se abre la ventana **Nueva cuenta**.
+1. En el árbol, seleccionar la cuenta `1105 - Caja` y hacer clic en **Nueva cuenta** en el panel de detalle. Se abre la ventana **Nueva cuenta**.
 2. En **Código**, el sistema muestra fijo el prefijo `1105`. El usuario escribe `15` en la parte editable. El código resultante es `110515`.
 3. En **Nombre**, escribir `Caja Moneda Extranjera`.
 4. En **Naturaleza**, seleccionar `Débito`.
-5. En **Solicitar**, seleccionar `Tercero`.
-6. Marcar la casilla **¿Es auxiliar?**.
-7. Marcar la casilla **¿Cuenta activa?**.
+5. Marcar la casilla **¿Es auxiliar?**. Aparecen el campo **Solicitar** y la casilla **¿Cuenta activa?**.
+6. En **Solicitar**, seleccionar `Tercero`.
+7. Dejar marcada la casilla **¿Cuenta activa?**.
 8. Seleccionar el botón **Crear**.
 
 Resultado: la cuenta `110515 - Caja moneda extranjera` aparece en el árbol con la etiqueta **Aux**, ubicada debajo de `1105 - Caja` y al mismo nivel de `110505 - Caja general` y `110510 - Cajas menor`. Queda disponible para usarse en los comprobantes del año fiscal activo y exigirá tercero al registrarse.
 
 ## Editar una cuenta
 
-Para editar una cuenta existente se hace **clic directo sobre esa cuenta** en el árbol. Se abre la misma ventana descrita arriba, con la información actual de la cuenta cargada en los campos.
+Para editar una cuenta existente se **selecciona en el árbol** y se hace clic en el **ícono de lápiz** del panel de detalle. Se abre la ventana **Editar cuenta**, con el subtítulo «Modifica la información de la cuenta contable» y la información actual cargada. El campo **Código** no se puede modificar. Los cambios se guardan con **Actualizar**; **Cancelar** cierra sin guardar.
 
-Restricción por nivel: en una cuenta de **4 dígitos** únicamente se pueden modificar el **Nombre** y la **Naturaleza**. En cuentas de **6 dígitos o más** se pueden modificar todos los campos.
+Restricción por nivel: las cuentas de 1 y 2 dígitos no se editan. En una cuenta de **4 dígitos** únicamente se pueden modificar el **Nombre** y la **Naturaleza**. En cuentas de **6 dígitos o más** se pueden modificar todos los campos excepto el código; **Solicitar** y **¿Cuenta activa?** se muestran cuando la cuenta es auxiliar.
 
 ## Inactivar una cuenta
 
 Inactivar es la alternativa a eliminar cuando la cuenta ya no debe usarse pero no puede borrarse, por ejemplo porque tiene movimientos históricos.
 
-**Procedimiento:** abrir la cuenta con un clic sobre ella en el árbol y **desmarcar la casilla ¿Cuenta activa?**.
+**Procedimiento:** seleccionar la cuenta en el árbol, hacer clic en el **ícono de lápiz** del panel de detalle, **desmarcar la casilla ¿Cuenta activa?** y guardar con **Actualizar**. La casilla se muestra en las cuentas auxiliares.
 
 **Efectos de inactivar una cuenta:**
 
@@ -284,7 +299,7 @@ El campo **Solicitar** de la ventana de la cuenta determina qué información ad
 
 ## Exportar el PUC a Excel
 
-El botón **Descargar**, ubicado en la parte superior derecha de la pantalla del PUC, genera un archivo de Excel con el plan de cuentas completo del año fiscal activo. Su texto de ayuda emergente es «Descargar plan de cuentas en Excel».
+El botón **Descargar**, ubicado sobre el árbol de cuentas, junto al buscador, genera un archivo de Excel con el plan de cuentas completo del año fiscal activo. Su texto de ayuda emergente es «Descargar plan de cuentas en Excel».
 
 Es una herramienta complementaria de revisión: permite ver el PUC completo de forma masiva, en una sola lista, sin necesidad de desplegar el árbol rama por rama.
 
@@ -299,10 +314,11 @@ Usos habituales de la exportación:
 
 ### No se puede eliminar una cuenta
 
-Existen dos causas posibles:
+Si el panel de detalle no muestra la papelera, o la plataforma no permite borrar la cuenta, las causas posibles son:
 
 1. **La cuenta tiene saldos o movimientos asociados.** El sistema **no permite eliminar cuentas con saldos asociados**, porque hacerlo dejaría comprobantes y reportes referenciando una cuenta inexistente. Solución: trasladar el saldo a otra cuenta con el procedimiento de la sección [Mover saldos de una cuenta a otra cuenta](#procedimiento-mover-saldos-de-una-cuenta-a-otra-cuenta), o inactivar la cuenta.
 2. **La cuenta es de 4 dígitos o menos.** En ese nivel la eliminación no está permitida por regla de negocio. Solo se pueden modificar el nombre y la naturaleza.
+3. **La cuenta tiene subcuentas.** Mientras tenga cuentas hijas, el panel de detalle no muestra la papelera.
 
 Si el objetivo es únicamente dejar de usar la cuenta y no reorganizar el plan, la solución correcta es [inactivarla](#inactivar-una-cuenta), no eliminarla.
 
@@ -314,16 +330,13 @@ Es el comportamiento esperado: el PUC pertenece al año fiscal y no se hereda au
 
 No existe ninguna empresa con un año fiscal previo del cual copiar el plan. Ocurre típicamente en la primera empresa creada en la cuenta. Solución: usar la tarjeta **Cargar un PUC predeterminado**.
 
-### No se puede crear una cuenta debajo de la cuenta seleccionada
+### La cuenta nueva no se crea debajo de la cuenta seleccionada
 
-Dos causas posibles:
-
-1. La cuenta seleccionada está marcada como **auxiliar** (etiqueta **Aux**). Solo las cuentas que no son auxiliares admiten cuentas hijas. Solución: crear la cuenta nueva a partir de la cuenta padre correspondiente.
-2. La cuenta seleccionada es de 4 dígitos o menos. La creación solo está permitida de 6 dígitos en adelante.
+La cuenta seleccionada está marcada como **auxiliar** (etiqueta **Aux**). Solo las cuentas que no son auxiliares admiten cuentas hijas, por lo que la cuenta nueva se crea dentro de la cuenta padre de la auxiliar. El texto «Se crea dentro de» del panel de detalle indica la cuenta padre antes de abrir la ventana.
 
 ### Un comprobante exige tercero o centro de costo
 
-La cuenta utilizada tiene activada la marca correspondiente en el campo **Solicitar**. Solución: diligenciar el dato solicitado o, si esa exigencia no corresponde para la cuenta, abrirla en el PUC y modificar el campo **Solicitar**.
+La cuenta utilizada tiene activada la marca correspondiente en el campo **Solicitar**. Solución: diligenciar el dato solicitado o, si esa exigencia no corresponde para la cuenta, seleccionarla en el PUC, abrirla con el lápiz del panel de detalle y modificar el campo **Solicitar**.
 
 ### No se encuentra una cuenta que sí fue creada
 
@@ -344,12 +357,12 @@ La pantalla del PUC no importa planes de cuentas de Optimun de escritorio. Ese t
 
 Este es el procedimiento oficial para ajustar un PUC que ya tiene saldos activos, es decir, cuando la cuenta que se quiere eliminar o reorganizar tiene movimientos registrados.
 
-**Ruta de la herramienta:** `Contabilidad > Especiales > Mover saldos de una cuenta a otra cuenta`.
+**Ruta de la herramienta:** `Contabilidad > Configuración > Especiales > Comprobantes > Mover saldos entre cuentas`.
 
 **Pasos:**
 
 1. **Crear la cuenta destino.** En `Contabilidad > Configuración > PUC`, crear la cuenta auxiliar que recibirá el saldo. Debe ser una cuenta de **6 dígitos o más**, porque es el único nivel donde se permite crear cuentas. Si el movimiento es transitorio, esta cuenta se crea como cuenta auxiliar temporal.
-2. **Abrir la herramienta de traslado.** Ir a `Contabilidad > Especiales > Mover saldos de una cuenta a otra cuenta`.
+2. **Abrir la herramienta de traslado.** Ir a `Contabilidad > Configuración > Especiales > Comprobantes > Mover saldos entre cuentas`.
 3. **Seleccionar la cuenta de origen y la cuenta de destino.** La cuenta de origen es la que tiene el saldo actual; la cuenta de destino es la creada en el paso 1.
 4. **Confirmar el traslado** y esperar a que el proceso finalice.
 5. **Verificar el resultado.** Volver al PUC o generar un reporte de saldos y comprobar que la cuenta de origen quedó en cero y que el valor quedó registrado en la cuenta de destino.
@@ -371,9 +384,9 @@ Este es el procedimiento oficial para ajustar un PUC que ya tiene saldos activos
 | 8 | Inactivar una cuenta impide registrar nuevos asientos con ella y la oculta en las búsquedas, sin borrar los movimientos históricos. |
 | 9 | Si la cuenta tiene la marca de tercero o de centro de costo, el comprobante exigirá obligatoriamente ese dato. |
 | 10 | No se pueden eliminar cuentas con saldos asociados. |
-| 11 | Para ajustar un PUC con saldos activos se crea una cuenta auxiliar temporal y se traslada el saldo mediante `Contabilidad > Especiales > Mover saldos de una cuenta a otra cuenta`. |
+| 11 | Para ajustar un PUC con saldos activos se crea una cuenta auxiliar temporal y se traslada el saldo mediante `Contabilidad > Configuración > Especiales > Comprobantes > Mover saldos entre cuentas`. |
 | 12 | La exportación a Excel permite revisar el PUC completo de forma masiva sin desplegar el árbol. |
-| 13 | La gestión de cuentas en el árbol se hace con un clic directo sobre la cuenta, que abre la ventana de creación o edición. |
+| 13 | Un clic sobre una cuenta del árbol muestra su detalle en el panel lateral, desde donde se crea, se edita o se elimina. |
 | 14 | El campo **Solicitar** solo se muestra cuando la cuenta está marcada como auxiliar, y admite Tercero, Centro de costo o ambos valores. |
 
 ## Preguntas frecuentes
@@ -397,7 +410,7 @@ No. Una cuenta marcada como auxiliar es el último nivel de su rama y no admite 
 Eliminar borra la cuenta del plan y solo es posible en cuentas de 6 dígitos o más que no tengan saldos asociados. Inactivar conserva la cuenta y su historial, pero impide registrar nuevos asientos con ella y la oculta en las búsquedas.
 
 **¿Cómo se elimina una cuenta que tiene saldo?**
-No se puede eliminar directamente. Primero hay que trasladar el saldo a otra cuenta mediante `Contabilidad > Especiales > Mover saldos de una cuenta a otra cuenta` y después eliminar o inactivar la cuenta de origen.
+No se puede eliminar directamente. Primero hay que trasladar el saldo a otra cuenta mediante `Contabilidad > Configuración > Especiales > Comprobantes > Mover saldos entre cuentas` y después eliminar o inactivar la cuenta de origen.
 
 **¿Por qué no aparece el campo Solicitar en la ventana de la cuenta?**
 Porque la casilla **¿Es auxiliar?** no está marcada. El campo **Solicitar** solo se muestra en cuentas auxiliares.
@@ -406,7 +419,7 @@ Porque la casilla **¿Es auxiliar?** no está marcada. El campo **Solicitar** so
 Sí. El campo **Solicitar** admite **Tercero**, **Centro de costo** o ambos valores. Si la cuenta tiene los dos, la línea del comprobante exigirá tanto el tercero como el centro de costo.
 
 **¿Cómo se revisa el PUC completo sin desplegar el árbol?**
-Con el botón **Descargar** de la parte superior derecha de la pantalla, que exporta el plan de cuentas completo a Excel.
+Con el botón **Descargar**, ubicado sobre el árbol de cuentas, que exporta el plan de cuentas completo a Excel.
 
 **¿Se puede cargar en Zoe el plan de cuentas de Optimun de escritorio?**
 No desde esta pantalla. Ese traslado hace parte de la migración asistida que gestiona Soporte Técnico y debe coordinarse antes de cargar cualquier plan predeterminado.

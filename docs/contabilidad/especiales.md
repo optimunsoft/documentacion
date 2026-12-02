@@ -33,7 +33,7 @@ tags:
   - ano-fiscal
 draft: false
 rag_exclude: false
-last_updated: 2026-09-22
+last_updated: 2026-12-02
 ---
 
 # Especiales – Comprobantes y Terceros
@@ -187,7 +187,7 @@ Bandeja de monitoreo para comprobantes recibidos vía **integración asíncrona*
 
 **Funcionalidades de la bandeja:**
 - **Filtro por estado**: pendiente, procesado, con error, etc.
-- **Búsqueda por número**: localiza comprobantes por prefijo o número.
+- **Búsqueda**: el campo **Buscar por prefijo, consecutivo, número o estado**, con el botón **Filtrar**, localiza comprobantes.
 - **Revisión de reintentos**: número de intentos de procesamiento y sus marcas de tiempo.
 - **Payload recibido**: estructura JSON original enviada por el sistema externo.
 - **Logs de error/validación**: motivo exacto del fallo (cuenta inexistente en el PUC, tercero no registrado, etc.).
@@ -250,6 +250,8 @@ Historial completo y agrupado de los cambios realizados sobre comprobantes media
 - **Lote de modificación**: conjunto de comprobantes afectados en una misma ejecución.
 - **Marca de tiempo**: fecha y hora exacta del cambio.
 - **Detalle del cambio**: cuenta o tercero original vs. el nuevo valor aplicado.
+
+**Búsqueda:** la pantalla tiene el campo **Buscar por número de asiento o tipo de documento**, con el botón **Filtrar**, y la opción **Busqueda avanzada**.
 
 **Uso habitual:** verificar el resultado de un traslado masivo reciente o rastrear quién modificó un comprobante específico.
 

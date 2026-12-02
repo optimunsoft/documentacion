@@ -8,7 +8,7 @@ order: 1
 tags: [control de acceso, usuarios, roles y permisos, administrador, codigo de cuenta, contraseña temporal, auditoria, permisos por empresa, creacion masiva, edicion sincronizada, subusuario, crear usuario, editar usuario, restablecer contraseña, eliminar usuario, primer inicio de sesion, cambio de contraseña, nombre de usuario, empresas asignadas, trazabilidad]
 draft: false
 rag_exclude: false
-last_updated: 2026-11-11
+last_updated: 2026-12-02
 ---
 
 # Usuarios
@@ -130,8 +130,20 @@ El aviso de la ventana indica que, por motivos de seguridad, las credenciales **
 
 - Cada **usuario administrador** posee un **código único de 8 dígitos**, asignado por el sistema al crearse.
 - El código **sirve para diferenciar cuentas dentro del sistema**.
-- Se ve en la parte superior de `Control de acceso > Usuarios` (recuadro «Código de cuenta») y en la ventana «Contraseña del usuario» de cada usuario que se crea o cuya contraseña se restablece.
+- Se ve en la parte superior de `Control de acceso > Usuarios` (recuadro «Código de cuenta») en la ventana «Contraseña del usuario» de cada usuario que se crea o cuya contraseña se restablece, y en el [menú del perfil](#menú-del-perfil).
 - Los subusuarios lo necesitan para iniciar sesión: la pantalla de ingreso, en la pestaña **Usuario**, pide **Código de cuenta**, **Nombre de usuario** y **Contraseña**. El texto de ayuda del campo dice «8 dígitos. Te lo comparte el administrador de la cuenta.»
+
+### Menú del perfil
+
+Cuando el administrador está fuera de una empresa (**Inicio**, **Mis Empresas** o **Control de acceso**), su nombre aparece arriba a la derecha. Al hacer clic se despliega el menú del perfil. Dentro de una empresa, ese lugar lo ocupa el menú de la empresa.
+
+| Elemento | Descripción |
+| --- | --- |
+| Encabezado | Nombre, correo y rol (**Administrador**). |
+| **Código** | Código de cuenta de 8 dígitos. |
+| **Mi perfil** | Abre la ventana **Perfil de usuario** («Consulta y administra la información de tu cuenta»), con el nombre, el tipo de usuario, el código de cuenta con un ícono para copiarlo, el estado de verificación del correo, el estado del modo demo y el correo electrónico. Se cierra con **Cerrar**. |
+| **Cambiar contraseña** | Opción para cambiar la contraseña de la cuenta. |
+| **Cerrar sesión** | Cierra la sesión. |
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Centros de costo
-description: Clasificación analítica de ingresos, costos y gastos por área, sede, proyecto o departamento en los asientos contables. Cubre la pantalla de Centros de Costo, la creación y edición de registros, la exigencia del dato desde el campo Solicitar del PUC, su captura al registrar comprobantes, el filtrado de reportes y el Balance de Comprobación agrupado por centro de costo, y la regla de que los centros de costo no se migran al habilitar un año fiscal nuevo.
+description: Clasificación analítica de ingresos, costos y gastos por área, sede, proyecto o departamento en los asientos contables. Cubre la pantalla de Centros de Costo, la creación y edición de registros, la exigencia del dato desde el campo Solicitar del PUC, su captura al registrar comprobantes, el filtrado de reportes y el Balance de Comprobación agrupado por centro de costo, y la regla de que los centros de costo pertenecen a la empresa y se comparten entre todos los años fiscales, igual que los terceros.
 module: contabilidad
 category: configuracion
 slug: centros-costo
@@ -25,19 +25,19 @@ tags:
   - optimun
 draft: false
 rag_exclude: false
-last_updated: 2026-09-03
+last_updated: 2026-12-02
 ---
 
 # Centros de costo
 
-Los centros de costo son la propiedad de clasificación analítica con la que Zoe segmenta ingresos, costos y gastos por áreas, proyectos, sedes o departamentos dentro de los asientos contables. Son una herramienta de control interno y seguimiento contable: no modifican los estados financieros oficiales ni la información que se reporta a la DIAN, sino que agregan una dimensión de análisis definida por cada empresa. Este documento explica dónde está la pantalla, cómo se crean y editan los centros de costo, cómo se activa su exigencia desde el Plan Único de Cuentas, cómo se capturan al registrar un comprobante, qué reportes los aprovechan y qué ocurre con ellos al habilitar un año fiscal nuevo.
+Los centros de costo son la propiedad de clasificación analítica con la que Zoe segmenta ingresos, costos y gastos por áreas, proyectos, sedes o departamentos dentro de los asientos contables. Son una herramienta de control interno y seguimiento contable: no modifican los estados financieros oficiales ni la información que se reporta a la DIAN, sino que agregan una dimensión de análisis definida por cada empresa. Este documento explica dónde está la pantalla, cómo se crean y editan los centros de costo, cómo se activa su exigencia desde el Plan Único de Cuentas, cómo se capturan al registrar un comprobante, qué reportes los aprovechan y qué ocurre con ellos al habilitar un año fiscal nuevo. Los centros de costo pertenecen a la empresa y se comparten entre todos sus años fiscales, igual que los terceros.
 
 ## Tabla de contenido
 
 1. [Ubicación en la aplicación](#ubicación-en-la-aplicación)
 2. [Requisitos previos](#requisitos-previos)
 3. [Concepto: qué es un centro de costo](#concepto-qué-es-un-centro-de-costo)
-4. [Contexto por año fiscal](#contexto-por-año-fiscal)
+4. [Alcance: compartidos entre años fiscales](#alcance-compartidos-entre-años-fiscales)
 5. [Elementos de la pantalla](#elementos-de-la-pantalla)
 6. [Crear un centro de costo](#crear-un-centro-de-costo)
 7. [Editar y eliminar un centro de costo](#editar-y-eliminar-un-centro-de-costo)
@@ -55,13 +55,12 @@ Los centros de costo son la propiedad de clasificación analítica con la que Zo
 - **Ruta de navegación mostrada en la pantalla (breadcrumb):** `PANEL / CONFIGURACIÓN / CENTROS DE COSTO`.
 - **Título de la pantalla:** «Centros de Costo».
 - **Subtítulo de la pantalla:** «Configura y gestiona los centros de costo de tu empresa».
-- **Contenido de la pantalla:** una tarjeta titulada «Centros de costo» con la tabla de los centros de costo registrados en el año fiscal activo.
+- **Contenido de la pantalla:** una tarjeta titulada «Centros de costo» con la tabla de los centros de costo registrados en la empresa.
 
 ## Requisitos previos
 
 - Tener una empresa creada y seleccionada en Zoe.
 - Tener acceso al módulo de Contabilidad.
-- Saber en qué año fiscal se está trabajando, porque los centros de costo que se muestran y se crean pertenecen a ese año.
 - Para que el dato se exija al registrar comprobantes, tener cargado el Plan Único de Cuentas del año fiscal.
 
 ## Concepto: qué es un centro de costo
@@ -81,23 +80,23 @@ Su función es segmentar ingresos, costos y gastos por áreas, proyectos, sedes 
 
 **Alcance:** los centros de costo no alteran los estados financieros oficiales ni la información exógena. Constituyen una capa de análisis adicional sobre los mismos movimientos contables.
 
-## Contexto por año fiscal
+## Alcance: compartidos entre años fiscales
 
-Los centros de costo pertenecen al **año fiscal**, no a la empresa. Cada año fiscal tiene su propia lista de centros de costo.
+Los centros de costo pertenecen a la **empresa**, no al año fiscal. Hay una sola lista de centros de costo, compartida entre todos los años fiscales, igual que ocurre con los terceros.
 
 | Información | Alcance |
 | --- | --- |
-| Centros de costo | Por año fiscal |
+| Centros de costo | Global (por empresa) |
 | PUC (Plan Único de Cuentas) | Por año fiscal |
 | Tipos de documento | Por año fiscal |
 | Comprobantes | Por año fiscal |
-| Terceros | Global |
+| Terceros | Global (por empresa) |
 
-**Consecuencia práctica:** un centro de costo creado en un año fiscal solo existe en ese año. Ver [Comportamiento al abrir un año fiscal nuevo](#comportamiento-al-abrir-un-año-fiscal-nuevo).
+**Consecuencia práctica:** un centro de costo se crea una vez y queda disponible en todos los años fiscales de la empresa. Ver [Comportamiento al abrir un año fiscal nuevo](#comportamiento-al-abrir-un-año-fiscal-nuevo).
 
 ## Elementos de la pantalla
 
-La pantalla presenta una tabla en la que cada fila corresponde a un centro de costo del año fiscal activo.
+La pantalla presenta una tabla en la que cada fila corresponde a un centro de costo de la empresa.
 
 **Columnas de la tabla:**
 
@@ -110,18 +109,18 @@ La pantalla presenta una tabla en la que cada fila corresponde a un centro de co
 
 | Control | Ubicación | Descripción |
 | --- | --- | --- |
-| **Consultar** | Parte superior | Campo de texto para buscar un centro de costo por su nombre. |
-| **Filtrar** | Junto a **Consultar** | Ejecuta la búsqueda según el criterio ingresado. |
+| **Buscar por nombre del centro de costo** | Parte superior | Campo de texto para buscar un centro de costo por su nombre. |
+| **Filtrar** | Junto al buscador | Ejecuta la búsqueda según el criterio ingresado. |
 | **Nuevo** | Sobre la tabla, a la derecha | Abre la ventana de creación de un centro de costo. |
 | **Columnas** | Sobre la tabla, a la derecha | Permite mostrar u ocultar columnas de la tabla. |
 | **Acciones** | En cada fila | Permite editar o eliminar el centro de costo. |
 | **Paginación** | Debajo de la tabla | Navegación entre páginas y selección de registros por página. |
 
-**Estado vacío:** cuando el año fiscal no tiene centros de costo registrados, la tabla muestra el mensaje «Sin registros». Es el estado inicial de todo año fiscal, porque la plataforma no crea centros de costo por defecto.
+**Estado vacío:** cuando la empresa no tiene centros de costo registrados, la tabla muestra el mensaje «Sin registros». Es el estado inicial de una empresa nueva, porque la plataforma no crea centros de costo por defecto.
 
 ## Crear un centro de costo
 
-La plataforma **no crea centros de costo por defecto**: no los genera al habilitar la empresa ni al iniciar un año fiscal nuevo. Todos los centros de costo los define el usuario.
+La plataforma **no crea centros de costo por defecto**: no los genera al habilitar la empresa. Todos los centros de costo los define el usuario.
 
 Al seleccionar el botón **Nuevo** se abre la ventana **Nuevo centro de costo**, con el subtítulo «Crea un nuevo centro de costo para tu empresa».
 
@@ -138,14 +137,13 @@ El formulario no solicita código, naturaleza ni cuenta contable asociada: el id
 **Pasos:**
 
 1. Ir a `Contabilidad > Configuración > Centros de Costo`.
-2. Verificar que el año fiscal activo sea el correcto.
-3. Seleccionar el botón **Nuevo**.
-4. Diligenciar el campo **Nombre**.
-5. Seleccionar el botón **Crear**.
+2. Seleccionar el botón **Nuevo**.
+3. Diligenciar el campo **Nombre**.
+4. Seleccionar el botón **Crear**.
 
-Resultado: el centro de costo queda disponible de inmediato para asociarlo a los movimientos de los comprobantes de ese año fiscal, y aparece en la tabla principal con el ID asignado.
+Resultado: el centro de costo queda disponible de inmediato para asociarlo a los movimientos de los comprobantes de cualquier año fiscal de la empresa, y aparece en la tabla principal con el ID asignado.
 
-**Recomendación de nomenclatura:** los nombres de los centros de costo aparecen en cada comprobante y en cada reporte del año, y son el criterio con el que se comparan las unidades entre sí. Conviene definirlos con un mismo criterio y mantenerlos estables a lo largo del año fiscal.
+**Recomendación de nomenclatura:** los nombres de los centros de costo aparecen en los comprobantes y reportes de todos los años fiscales, y son el criterio con el que se comparan las unidades entre sí. Conviene definirlos con un mismo criterio y mantenerlos estables en el tiempo.
 
 ## Editar y eliminar un centro de costo
 
@@ -155,13 +153,13 @@ El formulario es el mismo de la creación (campo **Nombre**). El botón de confi
 
 **Eliminar:** las acciones de la fila también permiten eliminar el centro de costo.
 
-**Efecto del cambio de nombre:** los movimientos de los comprobantes quedan asociados al centro de costo por su ID, no por su nombre. Al modificar el nombre, el cambio se refleja también en los movimientos ya registrados. Por eso la edición sirve para corregir el nombre de un centro de costo existente, pero no para reutilizar un registro con un significado distinto a mitad de año fiscal: los movimientos anteriores quedarían agrupados bajo la nueva etiqueta.
+**Efecto del cambio de nombre:** los movimientos de los comprobantes quedan asociados al centro de costo por su ID, no por su nombre. Al modificar el nombre, el cambio se refleja también en los movimientos ya registrados, incluidos los de otros años fiscales. Por eso la edición sirve para corregir el nombre de un centro de costo existente, pero no para reutilizar un registro con un significado distinto: los movimientos anteriores quedarían agrupados bajo la nueva etiqueta.
 
 ## Vinculación con el Plan Único de Cuentas (PUC)
 
 La exigencia del centro de costo **no se configura en la pantalla de Centros de Costo**, sino en las cuentas contables del Plan Único de Cuentas.
 
-En `Contabilidad > Configuración > PUC`, las ventanas **Nueva cuenta** y **Editar cuenta** («Modifica la información de la cuenta contable») contienen el campo **Solicitar**, cuyo desplegable ofrece dos valores: **Centro de costo** y **Tercero**. Cuando en una cuenta se selecciona **Centro de costo** y se confirma con **Actualizar** (o **Crear**, si la cuenta es nueva), la plataforma obliga a seleccionar un centro de costo cada vez que esa cuenta se utiliza en un asiento contable.
+En `Contabilidad > Configuración > PUC`, las ventanas **Nueva cuenta** y **Editar cuenta** («Modifica la información de la cuenta contable»), que se abren desde el panel de detalle de la cuenta (botón **Nueva cuenta** o ícono de lápiz), contienen el campo **Solicitar**, cuyo desplegable ofrece dos valores: **Centro de costo** y **Tercero**. Cuando en una cuenta se selecciona **Centro de costo** y se confirma con **Actualizar** (o **Crear**, si la cuenta es nueva), la plataforma obliga a seleccionar un centro de costo cada vez que esa cuenta se utiliza en un asiento contable.
 
 **Reglas del campo Solicitar:**
 
@@ -177,7 +175,7 @@ En `Contabilidad > Configuración > PUC`, las ventanas **Nueva cuenta** y **Edit
 
 Al registrar un comprobante en `Contabilidad > Comprobantes`, el bloque **Detalle del asiento** contiene la tabla **Cuentas del asiento**, con una línea por movimiento. Sus columnas son **ID**, **Cuenta**, **Concepto**, **Factura**, **Tercero**, **C. Costo**, **Débito**, **Crédito** y **Acciones**.
 
-Cuando la cuenta seleccionada en una línea está marcada con **Solicitar > Centro de costo**, la celda de la columna **C. Costo** de esa línea se habilita. Al abrirla despliega la lista de los centros de costo del año fiscal activo, con un campo **Buscar** en la parte superior para filtrarla. El usuario selecciona el que corresponde y continúa con el asiento.
+Cuando la cuenta seleccionada en una línea está marcada con **Solicitar > Centro de costo**, la celda de la columna **C. Costo** de esa línea se habilita. Al abrirla despliega la lista de los centros de costo de la empresa, con un campo **Buscar** en la parte superior para filtrarla. El usuario selecciona el que corresponde y continúa con el asiento.
 
 **Estado «No requerido»:** en las líneas cuya cuenta no exige un dato, la celda correspondiente muestra el texto **No requerido** en gris y no admite valor. Cada columna responde de forma independiente a lo que tenga marcado la cuenta en el campo **Solicitar**: si la cuenta exige los dos valores, la línea pide **Tercero** y **C. Costo** simultáneamente.
 
@@ -185,7 +183,7 @@ Cuando la cuenta seleccionada en una línea está marcada con **Solicitar > Cent
 
 Si la celda exige el dato y se deja vacía, la plataforma no permite guardar el comprobante: esa es la función de la marca configurada en el PUC.
 
-**Lista vacía en el desplegable:** si el campo aparece sin opciones, el año fiscal activo no tiene centros de costo creados. Deben crearse en `Contabilidad > Configuración > Centros de Costo` antes de continuar con el comprobante.
+**Lista vacía en el desplegable:** si el campo aparece sin opciones, la empresa no tiene centros de costo creados. Deben crearse en `Contabilidad > Configuración > Centros de Costo` antes de continuar con el comprobante.
 
 ## Reportes e impacto financiero
 
@@ -195,23 +193,19 @@ La información capturada en los comprobantes es la que hace utilizables los cen
 
 **Balance de Comprobación agrupado por centro de costo:** en la ventana de parámetros del Balance de Comprobación, el campo opcional **Filtrado por** —cuyo valor predeterminado es **No aplica**— permite seleccionar **Centro de costo**, de modo que el reporte se genera agrupado por centro de costo para el análisis por áreas o departamentos. El resto de parámetros del reporte (año fiscal, tipo de balance, rango de cuentas y formato de descarga) se describen en el documento de reportes básicos.
 
-**Limitación:** los reportes solo pueden mostrar la información que se capturó en el momento de registrar cada comprobante. Los movimientos registrados antes de marcar la cuenta con **Solicitar > Centro de costo** no tienen centro de costo asignado y aparecerán sin clasificar. Por esa razón conviene definir los centros de costo y marcar las cuentas al inicio del año fiscal.
+**Limitación:** los reportes solo pueden mostrar la información que se capturó en el momento de registrar cada comprobante. Los movimientos registrados antes de marcar la cuenta con **Solicitar > Centro de costo** no tienen centro de costo asignado y aparecerán sin clasificar. Por esa razón conviene definir los centros de costo y marcar las cuentas desde el principio.
 
 ## Comportamiento al abrir un año fiscal nuevo
 
-**Los centros de costo no se migran ni se copian de un año fiscal a otro.** Al habilitar un año fiscal nuevo, la plataforma no traslada los centros de costo del año anterior. El año nuevo inicia con la lista vacía y los centros de costo deben crearse nuevamente para el período.
+**Los centros de costo se comparten entre años fiscales.** Al habilitar un año fiscal nuevo no hay que crearlos, copiarlos ni migrarlos: los centros de costo de la empresa siguen disponibles en la pantalla y en los comprobantes del año nuevo. Funcionan igual que los terceros.
 
-Esto los diferencia del PUC, que sí puede copiarse desde el año anterior mediante la opción disponible en la pantalla del Plan Único de Cuentas, y de los tipos de documento, que se precargan automáticamente con los tipos por defecto del sistema.
+Esto los diferencia del PUC y de los tipos de documento, que pertenecen a cada año fiscal: el PUC puede copiarse desde el año anterior mediante la opción disponible en la pantalla del Plan Único de Cuentas, y los tipos de documento se migran automáticamente desde el año inmediatamente anterior (o se crean los tipos por defecto si ese año no existe).
 
-**Implicación para la comparación entre años:** para poder comparar una misma unidad entre dos años fiscales, los centros de costo deben recrearse con los mismos nombres. Se recomienda documentar la lista de centros de costo del año antes del cierre, de manera que pueda reproducirse íntegramente en el año siguiente.
+**Comparación entre años:** como un centro de costo es el mismo registro en todos los años fiscales, una misma unidad se puede comparar entre un año y otro sin recrear la lista.
 
-**Nota sobre la marca del PUC:** si el Plan Único de Cuentas del año nuevo se copia desde el año anterior, la marca **Solicitar > Centro de costo** viaja con las cuentas. Sin embargo, los valores que ofrecerá el desplegable en los comprobantes serán los centros de costo del año nuevo, que deben crearse por separado.
+**Nota sobre la marca del PUC:** la marca **Solicitar > Centro de costo** sí vive en la cuenta del PUC de cada año fiscal. Si el Plan Único de Cuentas del año nuevo se copia desde el año anterior, la marca viaja con las cuentas, y el desplegable de los comprobantes ofrece los centros de costo de la empresa.
 
 ## Solución de problemas
-
-### La lista de centros de costo aparece vacía en el año fiscal nuevo
-
-Es el comportamiento esperado. Los centros de costo no se migran de un año fiscal a otro. Deben crearse nuevamente con el botón **Nuevo**.
 
 ### La pantalla muestra «Sin registros» en una empresa recién creada
 
@@ -223,7 +217,7 @@ La cuenta utilizada en el movimiento tiene el valor **Centro de costo** en el ca
 
 ### El desplegable de centro de costo aparece vacío en el comprobante
 
-El año fiscal activo no tiene centros de costo creados. Deben crearse en `Contabilidad > Configuración > Centros de Costo`.
+La empresa no tiene centros de costo creados. Deben crearse en `Contabilidad > Configuración > Centros de Costo`.
 
 ### La columna C. Costo de una línea del comprobante muestra «No requerido»
 
@@ -239,7 +233,7 @@ Los reportes solo reflejan la información capturada al registrar cada comproban
 
 ### No se encuentra un centro de costo que sí fue creado
 
-Debe verificarse el año fiscal activo: los centros de costo pertenecen al año fiscal en el que se crearon.
+Debe verificarse que la empresa seleccionada sea la correcta y que el campo **Consultar** no esté filtrando la lista. El año fiscal activo no influye: los centros de costo se comparten entre todos los años.
 
 ## Resumen de reglas de negocio
 
@@ -247,9 +241,9 @@ Debe verificarse el año fiscal activo: los centros de costo pertenecen al año 
 | --- | --- |
 | 1 | Los centros de costo son una propiedad de clasificación analítica que segmenta ingresos, costos y gastos por áreas, proyectos, sedes o departamentos en los asientos contables. |
 | 2 | Son una herramienta de control interno y seguimiento contable: no modifican los estados financieros oficiales ni la información exógena. |
-| 3 | Los centros de costo pertenecen al año fiscal. Cada año fiscal tiene su propia lista. |
-| 4 | La plataforma no crea centros de costo por defecto: ni al habilitar la empresa, ni al iniciar un año fiscal nuevo. La lista inicia siempre vacía. |
-| 5 | Al habilitar un año fiscal nuevo, los centros de costo del año anterior no se migran ni se copian: deben crearse nuevamente para el nuevo período. |
+| 3 | Los centros de costo pertenecen a la empresa, no al año fiscal. Hay una sola lista, compartida entre todos los años fiscales, igual que los terceros. |
+| 4 | La plataforma no crea centros de costo por defecto: la lista de una empresa nueva inicia vacía. |
+| 5 | Al habilitar un año fiscal nuevo no hay que volver a crear los centros de costo: los existentes siguen disponibles. |
 | 6 | El formulario de creación y edición tiene un único campo obligatorio: **Nombre**. El identificador (**ID**) lo asigna automáticamente la plataforma. |
 | 7 | La tabla principal tiene dos columnas: **ID** y **Nombre**. |
 | 8 | La exigencia del centro de costo se activa desde la configuración de las cuentas contables en el PUC, mediante el campo **Solicitar**. |
@@ -266,8 +260,8 @@ Debe verificarse el año fiscal activo: los centros de costo pertenecen al año 
 
 ## Preguntas frecuentes
 
-**¿Los centros de costo se copian automáticamente al cambiar de año fiscal?**
-No. Al habilitar un nuevo año fiscal, no se migran ni se copian los centros de costo del año anterior, por lo que deben crearse nuevamente para el nuevo período.
+**¿Hay que volver a crear los centros de costo al abrir un año fiscal nuevo?**
+No. Los centros de costo se comparten entre años fiscales, igual que los terceros: los existentes siguen disponibles en el año nuevo sin crearlos, copiarlos ni migrarlos.
 
 **¿Qué es un centro de costo?**
 Es una propiedad de clasificación analítica que permite segmentar ingresos, costos o gastos por áreas, proyectos, sedes o departamentos dentro de los asientos contables.
@@ -276,7 +270,7 @@ Es una propiedad de clasificación analítica que permite segmentar ingresos, co
 No. Son una herramienta de control interno y seguimiento contable. Agregan una dimensión de análisis sobre los mismos movimientos, sin alterar los estados financieros oficiales ni la información exógena.
 
 **¿Zoe trae centros de costo creados por defecto?**
-No. La plataforma no crea centros de costo al habilitar la empresa ni al iniciar un año fiscal. La lista inicia vacía y la define el usuario.
+No. La plataforma no crea centros de costo al habilitar la empresa. La lista inicia vacía y la define el usuario.
 
 **¿Dónde se crean los centros de costo?**
 En `Contabilidad > Configuración > Centros de Costo`, con el botón **Nuevo**.
@@ -318,7 +312,7 @@ La columna **C. Costo** de la tabla **Cuentas del asiento**, dentro del bloque *
 Que la cuenta de esa línea no está marcada con **Solicitar > Centro de costo**, por lo que la plataforma no pide el dato. Cada columna responde de forma independiente a lo que tenga marcado la cuenta: una cuenta puede exigir solo tercero, solo centro de costo, ambos o ninguno.
 
 **¿Por qué el desplegable de centro de costo aparece vacío al registrar un comprobante?**
-Porque el año fiscal activo no tiene centros de costo creados. Deben crearse en `Contabilidad > Configuración > Centros de Costo`.
+Porque la empresa no tiene centros de costo creados. Deben crearse en `Contabilidad > Configuración > Centros de Costo`.
 
 **¿Los centros de costo son iguales para todos los años fiscales de la empresa?**
-No. Pertenecen al año fiscal en el que se crearon. Un centro de costo creado en un año solo existe en ese año.
+Sí. Pertenecen a la empresa y se comparten entre todos sus años fiscales. Un centro de costo se crea una sola vez.

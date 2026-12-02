@@ -31,7 +31,7 @@ tags:
   - contabilidad
 draft: false
 rag_exclude: false
-last_updated: 2026-09-22
+last_updated: 2026-12-02
 ---
 
 # Comprobantes
@@ -75,7 +75,7 @@ La pantalla de Comprobantes es el centro de gestión de los asientos contables d
 
 - Tener una empresa creada y seleccionada en Zoe.
 - Tener acceso al módulo de Contabilidad.
-- Verificar el año fiscal activo, que aparece junto a **Contabilidad** en el menú lateral: los comprobantes pertenecen al año fiscal.
+- Verificar el año fiscal activo, que aparece en la opción **Año fiscal** del menú **Contabilidad**: los comprobantes pertenecen al año fiscal.
 - Para cargar un comprobante desde Excel, disponer de la plantilla que entrega la opción **Importar datos > Descargar plantilla**.
 
 ## Elementos de la pantalla
@@ -98,8 +98,8 @@ La pantalla de Comprobantes es el centro de gestión de los asientos contables d
 
 | Control | Ubicación | Descripción |
 | --- | --- | --- |
-| **Consultar** | Parte superior | Campo de texto para la búsqueda general de un comprobante por su número. |
-| **Filtrar** | Junto a **Consultar** | Ejecuta la búsqueda general. |
+| **Buscar por número de asiento, tipo o descripción** | Parte superior | Campo de texto para la búsqueda general de comprobantes. |
+| **Filtrar** | Junto al buscador | Ejecuta la búsqueda general. |
 | **Busqueda avanzada** | Junto a **Filtrar** | Abre el panel **Filtros avanzados**. Ver [Búsqueda y filtros avanzados](#búsqueda-y-filtros-avanzados). |
 | **Recargar** (ícono de flecha circular) | Junto a **Busqueda avanzada** | Actualiza la tabla en tiempo real sin recargar la página completa del navegador. |
 | **Nuevo** | Sobre la tabla, a la derecha | Abre el formulario **Nuevo comprobante**. |
@@ -111,7 +111,7 @@ La pantalla de Comprobantes es el centro de gestión de los asientos contables d
 
 ## Búsqueda y filtros avanzados
 
-**Búsqueda general:** se escribe el número del comprobante en **Consultar** y se selecciona **Filtrar**.
+**Búsqueda general:** se escribe el número de asiento, el tipo o la descripción en el campo **Buscar por número de asiento, tipo o descripción** y se selecciona **Filtrar**.
 
 **Filtros avanzados:** al seleccionar **Busqueda avanzada** se abre el panel **Filtros avanzados**, con un botón por cada filtro. Al elegir uno aparece debajo el campo correspondiente, y la tabla se actualiza con los comprobantes que coinciden.
 
@@ -284,7 +284,7 @@ No se puede revertir. El comprobante debe registrarse de nuevo; la opción **Cop
 | --- | --- |
 | 1 | La pantalla `Contabilidad > Comprobantes` muestra los comprobantes de la empresa activa en el año fiscal seleccionado. |
 | 2 | El botón **Recargar** actualiza la tabla sin recargar la página completa del navegador. |
-| 3 | La búsqueda general localiza un comprobante por su número; los filtros avanzados permiten buscar por fecha, tercero, tipo, número de factura, número de comprobante, CUIP y estado. |
+| 3 | La búsqueda general localiza comprobantes por número de asiento, tipo o descripción; los filtros avanzados permiten buscar por fecha, tercero, tipo, número de factura, número de comprobante, CUIP y estado. |
 | 4 | El CUIP (Código Único de Identificación de Plataforma) identifica los comprobantes recibidos desde sistemas externos. |
 | 5 | Los estados de un comprobante son **Contabilizado** y **Anulado**. |
 | 6 | Previsualizar muestra el comprobante en pantalla sin generar archivos; desde allí se puede imprimir y consultar el historial de cambios. |
