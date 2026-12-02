@@ -107,11 +107,11 @@ Los terceros pertenecen a la **empresa**, no al año fiscal. Se crean una vez y 
 | --- | --- |
 | Terceros | Global (por empresa) |
 | PUC (Plan Único de Cuentas) | Por año fiscal |
-| Centros de costo | Por año fiscal |
+| Centros de costo | Global (por empresa) |
 | Tipos de documento | Por año fiscal |
 | Comprobantes | Por año fiscal |
 
-**Consecuencia práctica:** al habilitar un año fiscal nuevo no hay que volver a crear los terceros, a diferencia de lo que ocurre con los centros de costo y con el PUC. Si un tercero no aparece en el listado, no es por el año fiscal seleccionado: es que no está creado en la empresa.
+**Consecuencia práctica:** al habilitar un año fiscal nuevo no hay que volver a crear los terceros, a diferencia de lo que ocurre con el PUC. Si un tercero no aparece en el listado, no es por el año fiscal seleccionado: es que no está creado en la empresa.
 
 **Nota sobre la marca del PUC:** lo que sí pertenece al año fiscal es la marca **Solicitar > Tercero** de cada cuenta contable, porque vive dentro del PUC. Esa configuración debe revisarse en cada año fiscal cuyo plan se cargue o se copie.
 
@@ -498,7 +498,7 @@ Es una persona natural o jurídica con la que la empresa tiene una relación eco
 En `Contabilidad > Configuración > Terceros`.
 
 **¿Hay que volver a crear los terceros cada año fiscal?**
-No. Los terceros son globales de la empresa y quedan disponibles para todos los años fiscales, a diferencia del PUC y de los centros de costo.
+No. Los terceros son globales de la empresa y quedan disponibles para todos los años fiscales, a diferencia del PUC.
 
 **¿Qué diferencia hay entre una persona natural y una persona jurídica al crear un tercero?**
 La persona jurídica exige diligenciar la razón social. La persona natural exige como mínimo nombres y apellidos, y con ellos el sistema construye internamente la razón social.

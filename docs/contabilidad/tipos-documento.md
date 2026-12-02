@@ -82,7 +82,7 @@ Los tipos de documento pertenecen al **año fiscal**, no a la empresa. Cada año
 | Tipos de documento | Por año fiscal |
 | PUC (Plan Único de Cuentas) | Por año fiscal |
 | Comprobantes | Por año fiscal |
-| Centros de costo | Por año fiscal |
+| Centros de costo | Global |
 | Terceros | Global |
 
 **Consecuencia práctica:** la tabla que se consulta y se edita es la del año fiscal activo. Al agregar un año fiscal nuevo, los tipos de asiento del año inmediatamente anterior se migran a él. Ver [Comportamiento al abrir un año fiscal nuevo](#comportamiento-al-abrir-un-año-fiscal-nuevo).
@@ -253,7 +253,7 @@ La condición es que el año N-1 exista en la empresa. Si **no existe**, el año
 
 **Cómo conservar los tipos al saltarse un año:** agregar primero el año intermedio y después el año deseado. En el ejemplo, primero 2026 (recibe los tipos de 2025) y luego 2027 (recibe los tipos de 2026).
 
-**Diferencia con otra información anual:** esta migración es automática. El PUC no se hereda solo (se copia con la opción **Cargar Puc Año Anterior**) y los centros de costo no se migran.
+**Diferencia con otra información anual:** esta migración es automática. El PUC no se hereda solo (se copia con la opción **Cargar Puc Año Anterior**). Los centros de costo, en cambio, no necesitan migrarse: pertenecen a la empresa y se comparten entre años fiscales.
 
 **Recomendación:** antes de registrar el primer comprobante del año nuevo, revisar la tabla de tipos de documento de ese año y confirmar que cada tipo esté configurado como se necesita.
 

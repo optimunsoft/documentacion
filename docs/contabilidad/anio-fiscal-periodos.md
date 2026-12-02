@@ -1,6 +1,6 @@
 ---
 title: Años fiscales y periodos contables
-description: Gestión del año fiscal y de los periodos contables mensuales en el módulo de Contabilidad. Cubre el concepto de año fiscal como contenedor del trabajo contable, la inicialización automática del año al crear una empresa, el cambio del año fiscal activo desde la opción Año fiscal del menú Contabilidad y con el atajo Alt+A, la habilitación y el retiro de años fiscales desde Configuración > Especiales, la ventana Periodos Contables con la apertura y el cierre de meses y del año completo, el aviso de año fiscal cerrado, la trazabilidad del cierre en la fila de cada mes, el historial de aperturas y cierres, las validaciones de fecha y de periodo al registrar comprobantes y el bloqueo de la edición de comprobantes existentes en periodos cerrados, el alcance anual del PUC, los centros de costo, los anexos, los tipos de documento y los reportes, el ciclo completo de inicio de un año nuevo con el traslado de saldos, y las herramientas complementarias del panel Comprobantes de Acciones Especiales.
+description: Gestión del año fiscal y de los periodos contables mensuales en el módulo de Contabilidad. Cubre el concepto de año fiscal como contenedor del trabajo contable, la inicialización automática del año al crear una empresa, el cambio del año fiscal activo desde la opción Año fiscal del menú Contabilidad y con el atajo Alt+A, la habilitación y el retiro de años fiscales desde Configuración > Especiales, la ventana Periodos Contables con la apertura y el cierre de meses y del año completo, el aviso de año fiscal cerrado, la trazabilidad del cierre en la fila de cada mes, el historial de aperturas y cierres, las validaciones de fecha y de periodo al registrar comprobantes y el bloqueo de la edición de comprobantes existentes en periodos cerrados, el alcance anual del PUC, los anexos, los tipos de documento y los reportes, el ciclo completo de inicio de un año nuevo con el traslado de saldos, y las herramientas complementarias del panel Comprobantes de Acciones Especiales.
 module: contabilidad
 category: configuracion
 slug: anio-fiscal-periodos
@@ -212,13 +212,13 @@ Se abre la ventana **Agregar año fiscal**, con el subtítulo «Añade un nuevo 
 
 **Resultado:** el año queda disponible de inmediato en el desplegable de **Configuración de año fiscal**, listo para seleccionarse como año activo.
 
-**Regla importante: agregar el año no lo deja completamente configurado.** El año nuevo arranca **sin PUC y sin centros de costo**; los tipos de documento sí quedan cargados:
+**Regla importante: agregar el año no lo deja completamente configurado.** El año nuevo arranca **sin PUC**; los tipos de documento sí quedan cargados, y los centros de costo y los terceros siguen disponibles:
 
 | Información | Comportamiento al habilitar un año nuevo |
 | --- | --- |
 | Tipos de documento (tipos de asiento) | Se migran automáticamente los del año inmediatamente anterior (N-1), incluidos los personalizados. Si el año N-1 no existe en la empresa, se crean los tipos por defecto. Ver [Tipos de documento](./tipos-documento.md#comportamiento-al-abrir-un-año-fiscal-nuevo). |
 | PUC | No se hereda. Se copia del año anterior desde `Configuración > PUC`, opción **Cargar Puc Año Anterior**. |
-| Centros de costo | No se heredan. Deben crearse de nuevo en el año. |
+| Centros de costo | Siguen disponibles: pertenecen a la empresa, no al año. |
 | Terceros | Siguen disponibles: pertenecen a la empresa, no al año. |
 
 ## Quitar un año fiscal
@@ -348,11 +348,11 @@ La mayor parte de la información contable pertenece al año fiscal y cambia al 
 | --- | --- |
 | PUC (Plan Único de Cuentas) | Del año fiscal |
 | Tipos de documento | Del año fiscal |
-| Centros de costo | Del año fiscal |
 | Anexos | Del año fiscal |
 | Comprobantes y asientos | Del año fiscal |
 | Reportes | Del año fiscal |
 | Terceros | De la empresa |
+| Centros de costo | De la empresa |
 
 **Consecuencia operativa:** cuando el usuario reporta que «no ve» cuentas, asientos, anexos o reportes, la causa más frecuente no es una pérdida de información sino que el año fiscal activo no es el esperado. La primera verificación debe ser el año que muestra la opción **Año fiscal** del menú **Contabilidad**.
 
@@ -367,19 +367,18 @@ Secuencia recomendada cuando ya existe un año fiscal con movimientos y comienza
 | 1 | Habilitar el año nuevo | `Especiales > Periodos > Años fiscales > Agregar año fiscal` |
 | 2 | Seleccionarlo como año activo | `Contabilidad > Año fiscal` o `Alt + A` |
 | 3 | Cargar el PUC del año anterior | `Configuración > PUC`, opción **Cargar Puc Año Anterior** |
-| 4 | Crear los centros de costo del año | `Configuración > Centros de Costo` |
-| 5 | Registrar el asiento de cierre del año anterior | `Especiales > Comprobantes > Cierre anual` |
-| 6 | Trasladar los saldos | `Especiales > Comprobantes > Mover Saldos Finales a Iniciales` |
-| 7 | Registrar los comprobantes del año | `Contabilidad > Comprobantes`, en meses abiertos |
-| 8 | Cerrar cada mes conciliado | `Especiales > Periodos > Gestionar periodos contables` |
-| 9 | Cerrar el año al terminar el ejercicio | `Especiales > Periodos > Gestionar periodos contables` |
-| 10 | Verificar la trazabilidad de los cierres | `Especiales > Periodos > Historial` |
+| 4 | Registrar el asiento de cierre del año anterior | `Especiales > Comprobantes > Cierre anual` |
+| 5 | Trasladar los saldos | `Especiales > Comprobantes > Mover Saldos Finales a Iniciales` |
+| 6 | Registrar los comprobantes del año | `Contabilidad > Comprobantes`, en meses abiertos |
+| 7 | Cerrar cada mes conciliado | `Especiales > Periodos > Gestionar periodos contables` |
+| 8 | Cerrar el año al terminar el ejercicio | `Especiales > Periodos > Gestionar periodos contables` |
+| 9 | Verificar la trazabilidad de los cierres | `Especiales > Periodos > Historial` |
 
-**Restricción de orden entre los pasos 5 y 8.** El cierre anual es un comprobante con fecha del 31 de diciembre, de modo que exige diciembre abierto. Debe registrarse **antes** de cerrar los periodos del año que se está cerrando; de lo contrario habrá que reabrirlos para poder ejecutarlo.
+**Restricción de orden entre los pasos 4 y 7.** El cierre anual es un comprobante con fecha del 31 de diciembre, de modo que exige diciembre abierto. Debe registrarse **antes** de cerrar los periodos del año que se está cerrando; de lo contrario habrá que reabrirlos para poder ejecutarlo.
 
 **No es necesario cerrar el año anterior para empezar el nuevo.** Ambos años pueden permanecer abiertos mientras se termina de cuadrar el anterior. Alternar entre los dos es una operación normal durante los primeros meses del año, y se resuelve cambiando el año activo.
 
-**Los terceros no se rehacen.** A diferencia del PUC y de los centros de costo, los terceros pertenecen a la empresa y siguen disponibles en el año nuevo sin ninguna acción adicional.
+**Los terceros y los centros de costo no se rehacen.** A diferencia del PUC, pertenecen a la empresa y siguen disponibles en el año nuevo sin ninguna acción adicional.
 
 **Los tipos de documento tampoco se rehacen cuando existe el año anterior.** Al habilitar el año nuevo (paso 1) se migran los tipos de asiento del año inmediatamente anterior. Si ese año no existe en la empresa, se crean los tipos por defecto.
 
@@ -464,7 +463,7 @@ Aparece el mensaje «No se puede quitar el año fiscal en uso. Por favor cambiat
 
 ### El PUC aparece vacío en un año recién habilitado
 
-Es el comportamiento esperado. Agregar un año fiscal solo lo habilita: no crea PUC ni centros de costo. El PUC se copia del año anterior con la opción **Cargar Puc Año Anterior** de `Configuración > PUC`, y los centros de costo deben crearse de nuevo.
+Es el comportamiento esperado. Agregar un año fiscal solo lo habilita: no crea PUC. El PUC se copia del año anterior con la opción **Cargar Puc Año Anterior** de `Configuración > PUC`.
 
 ### El comprobante no se deja grabar en una fecha determinada
 
@@ -502,7 +501,7 @@ No la elimina. El aviso de la propia opción lo declara: «Ya no tendrás dispon
 | 2 | Toda la contabilidad opera sobre el año fiscal activo, identificado en la opción **Año fiscal** del menú Contabilidad. |
 | 3 | El año activo se cambia desde esa opción o con el atajo `Alt + A`, mediante la ventana **Configuración de año fiscal**. |
 | 4 | El desplegable de años lista únicamente los años habilitados en la empresa. |
-| 5 | Agregar un año fiscal solo lo habilita: el año arranca sin PUC y sin centros de costo. |
+| 5 | Agregar un año fiscal solo lo habilita: el año arranca sin PUC. |
 | 6 | Quitar un año fiscal no elimina la información grabada; solo retira el año de la lista de trabajo. |
 | 7 | No se puede quitar el año fiscal en uso. Es necesario cambiarse a otro año primero. |
 | 8 | Cada mes del año se abre y se cierra de forma independiente de los demás. |
@@ -514,7 +513,7 @@ No la elimina. El aviso de la propia opción lo declara: «Ya no tendrás dispon
 | 14 | Un comprobante solo se graba si su fecha pertenece al año fiscal activo y cae en un mes abierto. |
 | 15 | El cierre de un periodo bloquea tanto el registro de movimientos nuevos como la edición de los comprobantes ya existentes con fecha de ese mes. |
 | 16 | La pantalla del comprobante indica el estado del periodo con los textos **Periodo abierto** y **Periodo cerrado**. |
-| 17 | El PUC, los tipos de documento, los centros de costo, los anexos, los comprobantes y los reportes pertenecen al año fiscal. Los terceros pertenecen a la empresa. |
+| 17 | El PUC, los tipos de documento, los anexos, los comprobantes y los reportes pertenecen al año fiscal. Los terceros y los centros de costo pertenecen a la empresa. |
 | 18 | Todas las aperturas y los cierres quedan registrados en el **Historial de movimientos**, con su usuario, su fecha y si el evento fue una apertura o un cierre. |
 | 19 | Cerrar el año fiscal no es lo mismo que ejecutar el Cierre anual contable. |
 | 20 | El Cierre anual es un comprobante con fecha del 31 de diciembre y tipo de documento CA, sujeto a las validaciones de periodo: exige diciembre abierto. |
@@ -564,7 +563,7 @@ No. Se copia con la opción **Cargar Puc Año Anterior** de `Configuración > PU
 Sí. Se migran los tipos de asiento del año inmediatamente anterior, incluidos los personalizados. Si ese año no existe, por ejemplo se tiene 2025 y se agrega 2027 sin 2026, se crean los tipos por defecto.
 
 **¿Los centros de costo pasan al año nuevo?**
-No. Deben crearse de nuevo en cada año fiscal.
+Sí. Los centros de costo pertenecen a la empresa y se comparten entre años fiscales: no hay que volver a crearlos.
 
 **¿Los terceros hay que volver a cargarlos cada año?**
 No. Los terceros pertenecen a la empresa y están disponibles en todos los años.

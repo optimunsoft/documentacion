@@ -97,10 +97,10 @@ La contabilidad en Zoe funciona por **contextos anuales**. Una parte de la infor
 | Anexos | Por año fiscal | Dependen del año fiscal seleccionado. |
 | Comprobantes | Por año fiscal | Los comprobantes pertenecen al año en el que se registran. |
 | Exógena | Por año fiscal | La información exógena corresponde a un año fiscal específico. |
-| Centros de costo | Por año fiscal | Cada año fiscal tiene sus propios centros de costo. |
+| Centros de costo | Global | No dependen del año fiscal. Se crean una vez y quedan disponibles para todos los años. |
 | Terceros | Global | No dependen del año fiscal. Se crean una vez y quedan disponibles para todos los años. |
 
-**Consecuencia práctica:** cuando se abre un año fiscal nuevo, ese año inicia **sin PUC**. El plan de cuentas del año anterior no se hereda de forma automática; hay que copiarlo con la opción **Cargar Puc Año Anterior** descrita más abajo. Con los centros de costo ocurre lo mismo: el año nuevo inicia sin ninguno y deben crearse de nuevo. En cambio, los terceros ya creados siguen disponibles y no deben volverse a cargar.
+**Consecuencia práctica:** cuando se abre un año fiscal nuevo, ese año inicia **sin PUC**. El plan de cuentas del año anterior no se hereda de forma automática; hay que copiarlo con la opción **Cargar Puc Año Anterior** descrita más abajo. En cambio, los terceros y los centros de costo ya creados siguen disponibles y no deben volverse a cargar.
 
 **Creación de años fiscales:** al crear una empresa, Zoe crea automáticamente el año fiscal actual. Para trabajar en un año fiscal distinto, este debe crearse primero desde `Contabilidad > Configuración > Especiales > Agregar año fiscal`; después se carga el PUC de ese año desde `Contabilidad > Configuración > PUC`.
 
@@ -295,7 +295,7 @@ El campo **Solicitar** de la ventana de la cuenta determina qué información ad
 | **Tercero** | El comprobante obliga a indicar el tercero asociado al movimiento. | Cuentas donde se necesita identificar con quién se hizo la operación: clientes, proveedores, empleados, impuestos. Permite obtener después el detalle por tercero. |
 | **Centro de costo** | El comprobante obliga a indicar el centro de costo asociado al movimiento. | Cuentas de gasto o de ingreso cuyo valor debe distribuirse por sede, proyecto, área o línea de negocio. |
 
-**Relación con el año fiscal:** los terceros son datos **globales** y no dependen del año fiscal; los centros de costo pertenecen al año fiscal. La marca configurada en el campo **Solicitar** vive dentro de la cuenta del PUC, y el PUC sí pertenece a un año fiscal específico. Es decir, esa marca debe revisarse en cada año fiscal cuyo PUC se cargue o se copie.
+**Relación con el año fiscal:** los terceros y los centros de costo son datos **globales** y no dependen del año fiscal. La marca configurada en el campo **Solicitar**, en cambio, vive dentro de la cuenta del PUC, y el PUC sí pertenece a un año fiscal específico. Es decir, esa marca debe revisarse en cada año fiscal cuyo PUC se cargue o se copie.
 
 ## Exportar el PUC a Excel
 
@@ -375,7 +375,7 @@ Este es el procedimiento oficial para ajustar un PUC que ya tiene saldos activos
 | # | Regla |
 | --- | --- |
 | 1 | El PUC pertenece al año fiscal. También dependen del año fiscal los tipos de documento, los anexos, los comprobantes y la exógena. |
-| 2 | Los centros de costo pertenecen al año fiscal. Los terceros son globales y no dependen del año. |
+| 2 | Los centros de costo y los terceros son globales y no dependen del año fiscal. |
 | 3 | Al crear una empresa nueva solo se precarga la tabla de tipos de documento. El PUC nace vacío. |
 | 4 | El PUC vacío se carga de dos formas: con un plan de cuentas genérico del sistema, o copiándolo desde una empresa y un año existentes. |
 | 5 | En cuentas de 4 dígitos solo se permite modificar el nombre y la naturaleza (Débito o Crédito). |
@@ -395,7 +395,7 @@ Este es el procedimiento oficial para ajustar un PUC que ya tiene saldos activos
 No. Cada año fiscal tiene su propio PUC y el año nuevo inicia vacío. Debe copiarse con la opción **Cargar Puc Año Anterior**, seleccionando la misma empresa y el año anterior.
 
 **¿Hay que volver a crear los terceros y los centros de costo cada año?**
-Los terceros no: son globales de la empresa y no dependen del año fiscal. Los centros de costo sí: pertenecen al año fiscal y deben crearse de nuevo en cada uno.
+No. Los terceros y los centros de costo son globales de la empresa y no dependen del año fiscal.
 
 **¿Por qué el PUC está vacío en una empresa recién creada?**
 Porque al crear una empresa solo se precarga la tabla de tipos de documento. El PUC se carga manualmente con una de las dos opciones disponibles.
